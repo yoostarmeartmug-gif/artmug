@@ -837,6 +837,82 @@ body,.amcm-nav{font-family:'Aggravo','Gowun Dodum',-apple-system,sans-serif;font
 .yb-thumbs{grid-template-columns:repeat(auto-fit,92px);justify-content:center;}
 #form-preview{text-align:center;}
 @media (max-width:760px){.yb-thumbs{grid-template-columns:repeat(4,minmax(0,1fr));}}
+
+/* ===================================================================
+   [최종 3] 메인(소개) 다시 꾸미기 — 가운데 정렬 · 오로라 링 프로필 · 작업순서 스텝바
+   =================================================================== */
+.hero{display:flex !important;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:44px 34px 30px;overflow:hidden;
+  background:radial-gradient(520px 300px at 50% -60px,rgba(226,217,246,.55),transparent 70%),radial-gradient(300px 220px at 0% 30%,rgba(205,239,230,.5),transparent 70%),radial-gradient(300px 220px at 100% 40%,rgba(249,220,231,.45),transparent 70%),rgba(255,255,255,.96);}
+.yb-profile{position:relative;width:164px;height:164px;padding:6px;border-radius:50%;background:conic-gradient(from 0deg,#BFE8DC,#C7DDF7,#D9CDF3,#F4CFDD,#BFE8DC);animation:ybSpin 14s linear infinite;}
+.yb-profile::before{display:none;}
+.yb-profile > .hero-profile{width:100%;height:100%;border:5px solid #fff;animation:ybSpin 14s linear infinite reverse;box-shadow:0 16px 34px -18px rgba(90,80,140,.55);}
+@keyframes ybSpin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){.yb-profile,.yb-profile > .hero-profile{animation:none;}}
+.yb-profile::after{right:-6px;top:4px;font-size:22px;color:#C7DDF7;}
+.yb-info{align-items:center;width:100%;}
+.hero-badge{margin:0 0 10px;}
+.hero h1{text-align:center;font-size:46px;margin:0 0 6px;letter-spacing:-.5px;}
+.hero p{text-align:center;margin:0 auto 14px;}
+.hero-tags{justify-content:center;margin-bottom:22px;}
+
+/* 작업 진행 순서: 선으로 이어진 단계 */
+#process{width:100%;max-width:640px;margin:0 auto;padding:16px 18px 14px;border-radius:18px;background:#fff;border:1px solid var(--c-line);box-shadow:0 12px 26px -22px rgba(90,80,140,.5);}
+#process .section-head{justify-content:center !important;margin:0 0 12px;}
+#process .section-title{font-size:12.5px;color:var(--c-sub);}
+#process .process-track{position:relative;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:0;}
+#process .process-track::before{content:'';position:absolute;left:10%;right:10%;top:15px;height:2px;border-radius:2px;background:linear-gradient(90deg,#CFEFE6,#D3E6FA,#E2D9F6,#F9DCE7);}
+#process .process-arrow{display:none;}
+#process .process-step{position:relative;flex:1 1 0;min-width:0;flex-direction:column;align-items:center;gap:7px;padding:0;background:none;border:none;border-radius:0;}
+#process .process-step:hover{transform:translateY(-2px);}
+#process .process-track .process-step:nth-child(n) .process-num{width:32px;height:32px;font-size:12px;background:#fff !important;color:var(--c-ink);border:2px solid #DCD6EC;box-shadow:0 0 0 4px #fff;}
+#process .process-track .process-step:nth-child(1) .process-num{border-color:#BFE8DC;}
+#process .process-track .process-step:nth-child(3) .process-num{border-color:#C7DDF7;}
+#process .process-track .process-step:nth-child(5) .process-num{border-color:#D9CDF3;}
+#process .process-track .process-step:nth-child(7) .process-num{border-color:#F4CFDD;}
+#process .process-track .process-step:last-child .process-num{background:var(--c-ink) !important;border-color:var(--c-ink);color:#fff;}
+#process .process-label{font-size:12.5px;white-space:normal;text-align:center;line-height:1.3;}
+
+/* 설명 카드 */
+.yb-hero-intro{width:100%;}
+.yb-intro{background:linear-gradient(180deg,#FAFAFC,#F6F6F9);border:1px solid var(--c-line);margin-top:4px;padding:26px 24px 18px;}
+.yb-intro::before{display:block;content:'✦';top:0;width:30px;height:30px;line-height:27px;background:#fff;border:1px solid var(--c-line);color:#F0BCD0;}
+
+/* 문의 양식: 복사 | 복사하고 문의하기 */
+#form .form-button-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.yb-ask{width:100%;padding:14px;border:none;border-radius:18px;font-family:'Aggravo',sans-serif;font-weight:700;font-size:15px;background:#e4e4e8;color:#fff;cursor:not-allowed;transition:transform .15s,box-shadow .25s,background .25s;}
+.yb-ask.enabled{background:linear-gradient(120deg,#BFE8DC,#C7DDF7 50%,#D9CDF3);color:#34323E;cursor:pointer;box-shadow:0 12px 22px -14px rgba(110,100,170,.7);}
+.yb-ask.enabled:hover{transform:scale(1.02);}
+#form .form-submit.enabled{background:#fff;color:var(--c-ink);border:1px solid #D6D2E4;box-shadow:none;}
+
+@media (max-width:760px){
+  .hero{padding:32px 16px 20px;}
+  .yb-profile{width:128px;height:128px;padding:5px;}
+  .hero h1{font-size:34px;}
+  #process{padding:14px 8px 12px;}
+  #process .process-track::before{top:13px;}
+  #process .process-track .process-step:nth-child(n) .process-num{width:28px;height:28px;font-size:11px;}
+  #process .process-label{font-size:11px;}
+  #form .form-button-row{grid-template-columns:minmax(0,1fr);}
+}
+
+/* [최종 4] 서비스 안내 · 포트폴리오 2: PC 4칸 정사각형 / 하늘색 포인트 살짝 */
+@media (min-width:761px){
+  #review .yb-slider:not(.yb-flow) .portfolio-row,#portfolio2 .yb-slider:not(.yb-flow) .portfolio-row{grid-auto-columns:calc(25% - 12px) !important;gap:16px !important;}
+}
+#review .portfolio-item-media,#portfolio2 .portfolio-item-media,#review .portfolio-item.pending,#portfolio2 .portfolio-item.pending{aspect-ratio:1/1 !important;}
+#review .portfolio-caption,#portfolio2 .portfolio-caption{font-size:12px;padding:9px 10px 11px;}
+#review .portfolio-caption::first-line,#portfolio2 .portfolio-caption::first-line{font-size:13px;}
+.section-title::before{color:#8CCBEF;}
+.hero-badge{border-color:#CFE6F6;color:#5E8DB0;}
+.hero-badge::before{color:#8CCBEF;}
+.hero-tags .hero-tag:nth-child(2n)::before{background:#BFE0F6;}
+.yb-intro .process-detail-body strong{background:linear-gradient(transparent 60%,rgba(201,229,248,.95) 60%);}
+#process .section-title::before{background:#8CCBEF;}
+.yb-dot.on{background:#7FBCE4;}
+.notice-card[open] .notice-card-head{color:#4F7FA3;}
+.faq-qa[open] .faq-q{color:#4F7FA3;}
+.rf-text-input:focus{border-color:#9CCDEE;box-shadow:0 0 0 3px rgba(181,221,246,.35);}
+.section-head{border-bottom-color:#E6EEF6;}
 </style>
 </head>
 <body>
@@ -2247,6 +2323,53 @@ function copyRigForm(btn){
     window.addEventListener('resize', () => { clearTimeout(pending); pending = setTimeout(scan, 120); });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+
+
+<script>
+/* ================= [최종 3] 복사하고 문의하기 =================
+   양식을 복사한 뒤, 아트머그 화면(이 페이지를 담은 바깥 창)에 "문의창 열기" 신호를 보냄.
+   바깥 창의 iframe 코드가 아트머그의 "작가에게 문의하기" 버튼을 대신 눌러 줌. */
+(function(){
+  const copyBtn = document.getElementById('rf-submit');
+  if(!copyBtn) return;
+  const row = copyBtn.closest('.form-button-row');
+  const wrap = document.createElement('div'); wrap.className = 'btn-wrap';
+  const toast = document.createElement('div'); toast.className = 'form-toast'; toast.textContent = '복사되었습니다';
+  const ask = document.createElement('button'); ask.type = 'button'; ask.className = 'yb-ask'; ask.textContent = '복사하고 문의하기';
+  wrap.appendChild(toast); wrap.appendChild(ask); row.appendChild(wrap);
+  const sync = () => ask.classList.toggle('enabled', copyBtn.classList.contains('enabled'));
+  new MutationObserver(sync).observe(copyBtn, { attributes: true, attributeFilter: ['class'] });
+  sync();
+  ask.addEventListener('click', () => {
+    if(!copyBtn.classList.contains('enabled')) return;
+    const text = document.getElementById('form-preview').textContent;
+    const done = () => {
+      toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800);
+      if(window.parent && window.parent !== window){ window.parent.postMessage({ type: 'openInquiry' }, '*'); }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(done); } else { done(); }
+  });
+})();
+</script>
+
+
+<script>
+/* ================= [최종 4] 서비스 안내 시트 연결 =================
+   시트 탭 이름을 "서비스안내"로 바꿔도, 예전 이름 "리뷰이벤트"여도 모두 불러옴.
+   (없는 탭 이름을 부르면 구글이 첫 번째 탭을 대신 주기 때문에, 제목/링크/구분 머리줄이 있는 탭만 사용) */
+(function(){
+  if(typeof MGMT_SHEET_ID === 'undefined' || !MGMT_SHEET_ID) return;
+  const names = ['서비스안내', '서비스 안내', '리뷰이벤트'];
+  (function tryNext(k){
+    if(k >= names.length) return;
+    fetch(sheetCsvUrl(names[k])).then(r => r.text()).then(text => {
+      const head = (text.split('\n')[0] || '');
+      const rows = head.indexOf('링크') !== -1 ? parsePortfolioCsv(text) : [];
+      if(rows.length) renderPortfolio(rows, 'review-groups'); else tryNext(k + 1);
+    }).catch(() => tryNext(k + 1));
+  })(0);
 })();
 </script>
 
