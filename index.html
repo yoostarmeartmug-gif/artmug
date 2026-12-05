@@ -813,6 +813,30 @@ body,.amcm-nav{font-family:'Aggravo','Gowun Dodum',-apple-system,sans-serif;font
 @media (max-width:760px){#process .section-head{justify-content:center;}}
 .section-title::after{display:inline-block;content:'✦';font-family:Arial,sans-serif;font-size:13px;color:#F0BCD0;}
 #process .section-title::after{display:none;}
+
+/* [최종 2] 포트폴리오 외 칸: 2장씩 깔끔하게 (양옆 흐림 없음) */
+.yb-slider:not(.yb-flow) .portfolio-row{-webkit-mask-image:none;mask-image:none;}
+@media (min-width:761px){
+  .yb-slider:not(.yb-flow) .portfolio-row,#portfolio-groups .portfolio-panel .yb-slider:not(.yb-flow) .portfolio-row{grid-auto-columns:calc(50% - 8px) !important;gap:16px !important;}
+  .yb-slider:not(.yb-flow) .yb-prev{left:-14px;}
+  .yb-slider:not(.yb-flow) .yb-next{right:-14px;}
+}
+/* [최종 2] 가운데 정렬 (공지 · 질문 · 양식 · 설명) */
+.notice-card-head{text-align:center;padding:13px 44px;}
+.notice-card-body{text-align:center;}
+.faq-q{justify-content:center;text-align:center;padding:14px 44px;}
+.faq-q span:nth-child(2){text-align:center;}
+.faq-a{justify-content:center;text-align:center;}
+.form-field,.form-field label{text-align:center;}
+.rf-text-input{text-align:center;}
+.select-btns{justify-content:center;}
+.yb-intro{text-align:center;}
+.yb-intro .process-detail-body,.yb-intro .process-detail-body p{text-align:center;}
+.portfolio-caption{text-align:center;}
+.portfolio-row:has(> .portfolio-item:only-child){justify-content:center;}
+.yb-thumbs{grid-template-columns:repeat(auto-fit,92px);justify-content:center;}
+#form-preview{text-align:center;}
+@media (max-width:760px){.yb-thumbs{grid-template-columns:repeat(4,minmax(0,1fr));}}
 </style>
 </head>
 <body>
@@ -2089,7 +2113,8 @@ function copyRigForm(btn){
   /* 2) 포트폴리오 슬라이더: PC는 가운데 큰 카드 + 양옆 작은 카드, 모바일은 한 장에 2개 */
   const ARROW = d => `<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   function gapOf(row){ return parseFloat(getComputedStyle(row).columnGap) || 0; }
-  const isFlow = () => window.innerWidth > 760;
+  /* 가운데 큰 카드 슬라이더는 PC의 '포트폴리오' 칸에만. 나머지 칸과 모바일은 2장씩 옆으로 넘기기 */
+  const isFlow = w => window.innerWidth > 760 && !!(w && w.closest && w.closest('#portfolio'));
   function items(row){ return Array.prototype.filter.call(row.children, el => el.classList.contains('portfolio-item')); }
   function setCount(wrap, cur, pages){
     wrap.classList.toggle('single', pages <= 1);
@@ -2106,7 +2131,7 @@ function copyRigForm(btn){
     Array.prototype.forEach.call(dots.children, (d, i) => d.classList.toggle('on', i === cur));
     wrap.querySelector('.yb-count').textContent = (cur + 1) + ' / ' + pages;
     const th = wrap.querySelector('.yb-thumbs');
-    if(th){ const per = isFlow() ? 1 : 2; Array.prototype.forEach.call(th.children, (t, i) => t.classList.toggle('on', Math.floor(i / per) === cur)); }
+    if(th){ const per = isFlow(wrap) ? 1 : 2; Array.prototype.forEach.call(th.children, (t, i) => t.classList.toggle('on', Math.floor(i / per) === cur)); }
     wrap.querySelector('.yb-prev').disabled = cur <= 0;
     wrap.querySelector('.yb-next').disabled = cur >= pages - 1;
   }
@@ -2141,7 +2166,7 @@ function copyRigForm(btn){
     setCount(wrap, Math.min(pages - 1, Math.round(row.scrollLeft / step)), pages);
   }
   function update(wrap){
-    const flow = isFlow();
+    const flow = isFlow(wrap);
     wrap.classList.toggle('yb-flow', flow);
     if(flow) layoutFlow(wrap); else layoutScroll(wrap);
   }
@@ -2160,7 +2185,7 @@ function copyRigForm(btn){
     wrap.appendChild(bar);
     /* 슬라이더 아래 전체 사진 모아보기 (누르면 그 사진으로 이동) */
     const list = items(row);
-    if(list.length >= 3){
+    if(list.length >= 3 && wrap.closest('#portfolio')){
       const thumbs = document.createElement('div'); thumbs.className = 'yb-thumbs';
       list.forEach((it, i) => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'yb-thumb'; b.setAttribute('aria-label', (i + 1) + ' / ' + list.length);
@@ -2169,7 +2194,7 @@ function copyRigForm(btn){
         else if(media && media.tagName === 'VIDEO'){ const v = document.createElement('video'); const s = media.querySelector('source'); v.src = (s && s.getAttribute('src')) || media.getAttribute('src') || ''; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = 'metadata'; b.appendChild(v); }
         else if(media && media.tagName === 'IFRAME'){ const m = (media.getAttribute('src') || '').match(/embed\/([\w-]{6,})/); const im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; if(m) im.src = 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg'; b.appendChild(im); }
         b.addEventListener('click', () => {
-          if(isFlow()) wrap._goTo(i);
+          if(isFlow(wrap)) wrap._goTo(i);
           else { const left = it.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft; row.scrollTo({ left, behavior: 'smooth' }); }
         });
         thumbs.appendChild(b);
@@ -2178,16 +2203,16 @@ function copyRigForm(btn){
     }
     wrap._cur = 0;
     wrap._goTo = i => {
-      if(isFlow()){ wrap._cur = i; layoutFlow(wrap); }
+      if(isFlow(wrap)){ wrap._cur = i; layoutFlow(wrap); }
       else { row.scrollTo({ left: i * (row.clientWidth + gapOf(row)), behavior: 'smooth' }); }
     };
     const go = dir => {
-      if(isFlow()){ wrap._goTo((wrap._cur || 0) + dir); }
+      if(isFlow(wrap)){ wrap._goTo((wrap._cur || 0) + dir); }
       else { row.scrollBy({ left: dir * (row.clientWidth + gapOf(row)), behavior: 'smooth' }); }
     };
     /* PC: 옆 카드를 누르면 그 카드가 가운데로 옴 (가운데 카드를 누르면 원래처럼 크게 보기) */
     row.addEventListener('click', e => {
-      if(!isFlow()) return;
+      if(!isFlow(wrap)) return;
       const it = e.target.closest('.portfolio-item');
       if(!it) return;
       const i = items(row).indexOf(it);
@@ -2196,7 +2221,7 @@ function copyRigForm(btn){
     /* PC: 손가락/마우스로 밀어서 넘기기 */
     let sx = null;
     stage.addEventListener('pointerdown', e => { sx = e.clientX; });
-    stage.addEventListener('pointerup', e => { if(sx === null || !isFlow()) return; const dx = e.clientX - sx; sx = null; if(Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); });
+    stage.addEventListener('pointerup', e => { if(sx === null || !isFlow(wrap)) return; const dx = e.clientX - sx; sx = null; if(Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); });
     prev.addEventListener('click', () => go(-1));
     next.addEventListener('click', () => go(1));
     let t; row.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => update(wrap), 60); }, { passive: true });
