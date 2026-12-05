@@ -441,6 +441,378 @@ img,video,iframe{max-width:100%;display:block;-webkit-user-drag:none;user-drag:n
   .process-label{font-size:12px;white-space:normal;line-height:1.3;}
   .process-arrow{width:20px;height:36px;font-size:15px;opacity:.6;}
 }
+
+/* ===================================================================
+   [리뉴얼 시안 7] 오로라 배경 + 깔끔한 하얀 카드 + 어그로체 · 깔끔하고 아담하게
+   - 문구 / 폰트 / 구글시트 연동 / 동영상·GIF / 크게보기 / 계산기 / 양식 기능은 원본 그대로
+   - 이 블록과 맨 아래 [리뉴얼 시안 7] 스크립트를 지우면 원래 디자인으로 돌아갑니다
+   =================================================================== */
+@font-face{font-family:'Aggravo';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroL.woff') format('woff');font-weight:300;font-display:swap;}
+@font-face{font-family:'Aggravo';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroM.woff') format('woff');font-weight:500;font-display:swap;}
+@font-face{font-family:'Aggravo';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroB.woff') format('woff');font-weight:700;font-display:swap;}
+:root{
+  --max:1000px;
+  /* 원래 색 이름들을 라벤더 계열로 바꿔서, 원래 스타일도 전부 같은 톤으로 맞춤 */
+  --black:#3F3D4A; --black-soft:#8A96A3; --mint:#E3DEF1; --mint-deep:#6E6A80; --sky:#EFECF7; --mint-sky:#D6CFEA;
+  --cream:#FFFFFF; --panel:#F5F3FA; --ink:#3F3D4A; --sub:#86829A; --line:#E7E3F1;
+  --s-main:#DAD4EE; --s-soft:#F5F3FA; --s-line:#E7E3F1; --s-dash:#DFDAEE; --s-hl:#E9E4F5; --s-dot:#B9AEDB;
+}
+body{font-size:15px;color:var(--ink);background:linear-gradient(170deg,#F2F1F8 0%,#F8F7FB 50%,#F4F1F8 100%);}
+body::before{background:radial-gradient(circle,rgba(214,207,236,.35) 0%,transparent 70%);}
+body::after{background:radial-gradient(circle,rgba(232,228,245,.45) 0%,transparent 70%);}
+.page{padding:28px 18px 60px;}
+
+/* 공통 카드 */
+.hero,.section,.yb-card{position:relative;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 16px 36px -26px rgba(110,100,150,.45);backdrop-filter:none;-webkit-backdrop-filter:none;}
+.hero::after,.section::after{content:'';position:absolute;inset:7px;border:1.5px dashed var(--s-dash);border-radius:inherit;pointer-events:none;}
+.section{border-radius:26px;padding:30px 30px 32px;margin-bottom:16px;}
+.section:hover{transform:none;box-shadow:0 16px 36px -26px rgba(110,100,150,.45);}
+
+/* 섹션 제목 */
+.section-head{margin-bottom:20px;}
+.section-title{font-size:21px;gap:12px;color:var(--ink);}
+.section-title::before,.section-title::after{content:'';width:40px;height:0;border-top:1.5px dashed #DCD6EC;}
+
+/* ============ 소개 ============ */
+.hero{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px 30px;align-items:center;text-align:left;padding:34px 34px 30px;border-radius:30px;margin-bottom:16px;
+  background:linear-gradient(160deg,rgba(255,255,255,.92) 0%,rgba(246,244,251,.92) 100%);}
+.yb-profile{grid-column:1;grid-row:1;position:relative;}
+.yb-profile::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1.5px dashed var(--s-dash);}
+.hero-profile{width:210px;height:210px;border-radius:50%;border:6px solid #fff;padding:0;background:#fff;box-shadow:0 14px 30px -14px rgba(110,100,150,.5);}
+.yb-info{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;min-width:0;}
+.yb-hero-intro{grid-column:1 / -1;}
+.hero-badge{margin:0 0 10px;padding:5px 13px;font-size:10.5px;color:var(--mint-deep);border-color:var(--s-line);background:var(--s-soft);}
+.hero h1{text-align:left;font-size:40px;line-height:1.2;margin:0 0 6px;color:var(--ink);}
+.hero p{text-align:left;font-size:14.5px;margin:0 0 12px;max-width:none;color:var(--sub);}
+.hero-tags{justify-content:flex-start;gap:6px;margin-bottom:16px;}
+.hero-tag,.hero-tags .hero-tag:nth-child(n){background:#fff !important;border:1px solid var(--s-line) !important;color:var(--ink) !important;padding:6px 12px !important;font-size:12.5px;box-shadow:none !important;}
+.hero-tag:hover{transform:none;background:var(--s-soft) !important;}
+
+/* 작업 진행 순서: 소개 안에 작은 줄로 */
+#process{margin:0;padding:12px 14px;border-radius:16px;background:var(--s-soft);border:1px solid var(--s-line);box-shadow:none;width:100%;}
+#process::after{display:none;}
+#process .section-head{margin:0 0 8px;justify-content:flex-start;}
+#process .section-title{font-size:13px;gap:6px;color:var(--mint-deep);}
+#process .section-title::before{width:7px;height:7px;border:none;border-radius:50%;background:var(--s-dot);}
+#process .section-title::after{display:none;}
+#process .process-track{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:6px 4px;row-gap:6px;}
+#process .process-step{width:auto;flex-direction:row;align-items:center;gap:6px;padding:4px 11px 4px 4px;border-radius:999px;background:#fff;border:1px solid var(--s-line);}
+#process .process-step:hover{transform:none;}
+#process .process-num{width:22px;height:22px;margin:0;font-size:11px;background:var(--s-main) !important;color:var(--ink);box-shadow:none;}
+#process .process-label{font-size:12.5px;color:var(--ink);white-space:nowrap;line-height:1.2;}
+#process .process-arrow{width:auto;height:auto;font-size:11px;color:#CBC5DE;opacity:1;}
+#process .process-detail{display:none;}
+
+/* 설명 카드 */
+.yb-intro{border-radius:20px;padding:26px 24px 20px;text-align:center;background:#fff;border:1px solid var(--s-line);box-shadow:none;}
+.yb-intro::before{content:'✦';position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fff;border:1.5px dashed var(--s-dash);color:var(--s-dot);font-size:12px;line-height:25px;text-align:center;font-family:Arial,sans-serif;}
+.yb-intro .process-detail-body{margin:0;padding:0;background:none;border:none;}
+.yb-intro .process-detail-body p{font-size:14px;line-height:1.95;margin:0 0 12px;color:var(--ink);}
+.yb-intro .process-detail-body strong{color:var(--ink);background:linear-gradient(transparent 58%,var(--s-hl) 58%);}
+
+/* ============ 탭 ============ */
+.portfolio-tabs{gap:6px;margin-bottom:18px;}
+.tab-btn{padding:7px 16px;font-size:13px;background:#fff;border:1.5px solid var(--s-line);color:var(--sub);}
+.tab-btn.active{background:var(--s-main);border-color:var(--s-main);color:var(--ink);box-shadow:0 8px 16px -10px rgba(130,115,180,.6);}
+
+/* ============ 포트폴리오 카드 공통 ============ */
+.yb-slider{position:relative;}
+.yb-stage{position:relative;}
+.portfolio-item,#portfolio-groups .portfolio-panel .portfolio-item{width:auto !important;flex:none !important;border-radius:18px;background:#fff;border:1px solid var(--s-line);box-shadow:0 12px 26px -20px rgba(100,90,140,.55);}
+.portfolio-item-media,#portfolio-groups .portfolio-panel .portfolio-item-media{width:100% !important;height:auto !important;aspect-ratio:16/10;position:relative;overflow:hidden;}
+.portfolio-item-media > img,.portfolio-item-media > video,.portfolio-item-media > iframe{position:absolute;inset:0;width:100% !important;height:100% !important;object-fit:cover;}
+.portfolio-item.pending{height:auto;aspect-ratio:16/10;background:var(--s-soft);}
+.portfolio-caption{background:#fff;padding:10px 14px 12px;font-size:12.5px;color:var(--sub);}
+.portfolio-caption::first-line{color:var(--ink);font-size:14px;}
+
+/* 모바일: 옆으로 2개씩 */
+.portfolio-row,#portfolio-groups .portfolio-panel .portfolio-row{
+  display:grid !important;grid-auto-flow:column !important;grid-template-rows:auto !important;grid-template-columns:none !important;
+  grid-auto-columns:calc(50% - 5px) !important;gap:10px !important;overflow-x:auto !important;overflow-y:hidden !important;
+  padding:2px !important;scroll-snap-type:x mandatory;scrollbar-width:none;
+}
+.portfolio-row::-webkit-scrollbar{display:none;}
+.portfolio-row.dragging{scroll-snap-type:none;}
+.portfolio-row > .portfolio-item{scroll-snap-align:none;}
+.portfolio-row > .portfolio-item:nth-child(2n+1){scroll-snap-align:start;}
+
+/* PC: 가운데 큰 카드 + 양옆 작아지는 슬라이더 */
+.yb-flow .portfolio-row,#portfolio-groups .portfolio-panel .yb-flow .portfolio-row{
+  display:block !important;position:relative;overflow:hidden !important;overflow:clip !important;padding:0 !important;height:var(--yb-h,420px);scroll-snap-type:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+}
+.yb-flow .portfolio-item,#portfolio-groups .portfolio-panel .yb-flow .portfolio-item{
+  position:absolute !important;top:6px;left:50%;width:60% !important;margin-left:-30%;
+  transition:transform .6s cubic-bezier(.22,.8,.2,1),opacity .45s ease,filter .45s ease;will-change:transform;cursor:pointer;
+}
+.yb-flow .portfolio-item.yb-cur{cursor:zoom-in;box-shadow:0 24px 46px -26px rgba(100,90,140,.6);}
+.yb-flow .portfolio-item.pending{width:44% !important;margin-left:-22%;}
+
+.yb-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid var(--s-line);background:rgba(255,255,255,.96);box-shadow:0 10px 22px -12px rgba(100,90,140,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:opacity .2s,transform .2s;}
+.yb-arrow:hover{transform:translateY(-50%) scale(1.08);}
+.yb-arrow svg{width:18px;height:18px;stroke:#A79CCB;}
+.yb-prev{left:4px;}.yb-next{right:4px;}
+.yb-arrow[disabled]{opacity:0;pointer-events:none;}
+.yb-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;}
+.yb-dots{display:flex;gap:6px;}
+.yb-dot{width:7px;height:7px;border-radius:999px;border:none;padding:0;background:#E4E0EF;cursor:pointer;transition:width .3s,background .3s;}
+.yb-dot.on{width:22px;background:var(--s-main);}
+.yb-count{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.12em;color:var(--sub);}
+.yb-slider.single .yb-arrow,.yb-slider.single .yb-bar{display:none;}
+.yb-slider.many .yb-dots{display:none;}
+
+/* ============ 공지 · 양식 · 계산기 · FAQ ============ */
+.notice-alert{font-size:14px;color:var(--ink);background:var(--s-soft);border:1.5px dashed #D6CFEA;}
+.notice-alert-mark{color:var(--s-dot);}
+.notice-footer{font-size:14px;color:var(--ink);background:var(--s-soft);border:1px solid var(--s-line);}
+.notice-card,.faq-qa,.calc-item{background:#fff;border:1px solid var(--s-line);}
+.notice-card[open],.faq-qa[open]{background:#fff;border-color:#DCD6EC;box-shadow:0 10px 22px -16px rgba(100,90,140,.5);}
+.notice-card-head{background:var(--s-soft);color:var(--ink);font-size:13.5px;}
+.notice-card-head:hover{background:#EEEBF7;}
+.notice-card-head::after,.faq-caret{color:var(--s-dot);}
+.notice-card[open] .notice-card-head::after{background:var(--s-soft);color:var(--s-dot);}
+.faq-qa:hover{background:var(--s-soft);}
+.faq-q{font-size:13.5px;}
+.faq-a{font-size:13px;}
+.notice-num{background:var(--s-main);color:var(--ink);box-shadow:none;}
+.faq-a-mark{background:#ECE8F6;}
+.calc-item:has(.calc-checkbox:checked){background:var(--s-soft);border-color:#DCD6EC;}
+.calc-checkbox{accent-color:#B3A7DA;}
+.calc-item-amount,.calc-total-label,.calc-total-amount{color:var(--ink);}
+.calc-qty-btn{border-color:var(--s-line);color:var(--mint-deep);}
+.calc-total-row,.form-note-box{background:var(--s-soft);border:1.5px dashed #DCD6EC;}
+.form-note-box{font-size:14px;color:var(--ink);}
+.form-field label{font-size:14px;}
+.req{color:#B3A7DA;}
+.rf-text-input{font-size:14px;border-color:var(--s-line);background:#fff;}
+.rf-text-input:focus{border-color:#B9AEDB;}
+#form-preview{font-size:14px;background:var(--s-soft);border:1.5px dashed #DCD6EC;}
+.select-btn{font-size:13px;padding:8px 16px;background:#fff;border-color:var(--s-line);}
+.select-btn.active,.rf-ox.active,.form-submit.enabled{background:var(--s-main);color:var(--ink);border-color:var(--s-main);box-shadow:0 10px 20px -12px rgba(130,115,180,.7);}
+.form-submit{font-size:15px;padding:14px;}
+.form-reset:hover{color:var(--ink);}
+
+/* ============ 모바일 ============ */
+@media (max-width:760px){
+  .page{padding:16px 12px 48px;}
+  .hero{grid-template-columns:minmax(0,1fr);padding:28px 18px 20px;text-align:center;justify-items:center;}
+  .yb-profile,.yb-info,.yb-hero-intro{grid-column:1;grid-row:auto;}
+  .hero-profile{width:132px;height:132px;border-width:5px;}
+  .yb-info{align-items:center;}
+  .hero-badge{margin-bottom:8px;}
+  .hero h1,.hero p{text-align:center;}
+  .hero h1{font-size:32px;}
+  .hero p{font-size:13.5px;}
+  .hero-tags{justify-content:center;}
+  #process .section-head{justify-content:center;}
+  #process .process-track{justify-content:center;}
+  .yb-intro{padding:24px 14px 16px;}
+  .yb-intro .process-detail-body p{font-size:13px;}
+  .section{padding:24px 14px 26px;border-radius:22px;}
+  .section-title{font-size:19px;}
+  .section-title::before,.section-title::after{width:24px;}
+  .portfolio-item-media,#portfolio-groups .portfolio-panel .portfolio-item-media,.portfolio-item.pending{aspect-ratio:1/1;}
+  .portfolio-caption{font-size:11.5px;padding:8px 10px 10px;}
+  .portfolio-caption::first-line{font-size:12.5px;}
+  .yb-arrow{width:34px;height:34px;}
+}
+
+.yb-info > #process{order:6;margin-top:2px;}
+
+/* ============ 별 장식 ============ */
+/* 섹션 제목: ┈┈ ✦ 제목 ✦ ┈┈ */
+.section-head{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;}
+.section-head::before,.section-head::after{content:'';flex:0 0 38px;border-top:1.5px dashed #DCD6EC;}
+.section-title::before,.section-title::after{content:'✦';width:auto;height:auto;border:none;font-family:Arial,sans-serif;font-size:12px;color:#C3B9E2;}
+.section-title::after{font-size:9px;color:#D9D2EC;}
+#process .section-head::before,#process .section-head::after{display:none;}
+/* 반짝이는 별 (장식) */
+.yb-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0;}
+.yb-stars i{position:absolute;font-style:normal;font-family:Arial,sans-serif;line-height:1;color:#CFC6E8;animation:ybTwinkle 3.6s ease-in-out infinite;}
+.yb-stars i:nth-child(3n){color:#E2DCF1;}
+.yb-stars i:nth-child(4n){color:#D9E3F3;}
+@keyframes ybTwinkle{0%,100%{opacity:.35;transform:scale(.8) rotate(0deg);}50%{opacity:1;transform:scale(1.1) rotate(15deg);}}
+@media (prefers-reduced-motion:reduce){.yb-stars i{animation:none;opacity:.7;}}
+.hero > *:not(.yb-stars){position:relative;z-index:1;}
+.yb-profile::after{content:'✦';position:absolute;right:4px;top:6px;font-family:Arial,sans-serif;font-size:22px;color:#C3B9E2;text-shadow:0 0 10px rgba(255,255,255,.9);}
+.hero-badge::before{content:'✦';margin-right:2px;color:#C3B9E2;letter-spacing:0;}
+.yb-intro::before{color:#B9AEDB;}
+@media (max-width:760px){.section-head::before,.section-head::after{flex-basis:20px;}}
+
+/* ============ 오로라 배색 (민트 · 하늘 · 라벤더 · 핑크를 아주 연하게) ============ */
+:root{
+  --a-mint:#CDEFE6; --a-sky:#D3E6FA; --a-lav:#E2D9F6; --a-pink:#F9DCE7; --a-lemon:#EEF2D6;
+  --aurora:linear-gradient(120deg,#CDEFE6 0%,#D3E6FA 45%,#E2D9F6 75%,#F9DCE7 100%);
+  --aurora-soft:linear-gradient(120deg,#F0FAF7 0%,#F0F6FD 40%,#F5F2FC 75%,#FDF3F7 100%);
+}
+body{
+  background:
+    radial-gradient(900px 600px at 8% 0%,rgba(205,239,230,.75),transparent 60%),
+    radial-gradient(800px 600px at 95% 6%,rgba(226,217,246,.8),transparent 60%),
+    radial-gradient(900px 700px at 90% 55%,rgba(249,220,231,.55),transparent 60%),
+    radial-gradient(900px 700px at 5% 70%,rgba(211,230,250,.75),transparent 60%),
+    linear-gradient(180deg,#F6F8FC 0%,#F8F6FC 100%);
+}
+body::before,body::after{display:none;}
+
+/* 글꼴: 어그로체 (본문 Light · 버튼 Medium · 제목 Bold) */
+body,.amcm-nav{font-family:'Aggravo','Gowun Dodum',-apple-system,sans-serif;font-weight:300;}
+.section-title,.hero h1,.process-num,.portfolio-group-title,.calc-total-amount,.form-submit,strong{font-family:'Aggravo',sans-serif;font-weight:700;}
+.process-label,.tab-btn,.select-btn,.faq-q,.notice-card-head,.portfolio-caption,.calc-item-amount,.calc-total-label,.form-field label,.hero-badge,.hero-tag,.notice-alert,.notice-footer,.form-note-box,.notice-num,.calc-qty-count,.form-reset{font-family:'Aggravo',sans-serif;font-weight:500;}
+.portfolio-caption::first-line{font-weight:700;}
+
+/* 소개 칸: 오로라 그라데이션 */
+.hero{background:linear-gradient(125deg,rgba(236,249,245,.95) 0%,rgba(236,244,253,.95) 38%,rgba(243,239,252,.95) 70%,rgba(253,241,246,.95) 100%);}
+.yb-profile::before{border-color:#D3E6FA;}
+.hero-profile{box-shadow:0 0 0 4px rgba(205,239,230,.55),0 16px 32px -16px rgba(120,110,170,.5);}
+.hero-tag,.hero-tags .hero-tag:nth-child(n){display:inline-flex;align-items:center;gap:6px;}
+.hero-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--a-mint);}
+.hero-tags .hero-tag:nth-child(4n+2)::before{background:#C2DCF6;}
+.hero-tags .hero-tag:nth-child(4n+3)::before{background:#D6CAF2;}
+.hero-tags .hero-tag:nth-child(4n+4)::before{background:#F5C9D9;}
+#process{background:rgba(255,255,255,.6);}
+
+/* 작업 순서 번호: 단계마다 다른 파스텔 */
+#process .process-track .process-step:nth-child(1) .process-num{background:var(--a-mint) !important;}
+#process .process-track .process-step:nth-child(3) .process-num{background:var(--a-sky) !important;}
+#process .process-track .process-step:nth-child(5) .process-num{background:var(--a-lav) !important;}
+#process .process-track .process-step:nth-child(7) .process-num{background:var(--a-pink) !important;}
+#process .process-track .process-step:nth-child(9) .process-num{background:var(--a-lemon) !important;}
+
+/* 선택된 탭 · 버튼 · 점: 오로라 그라데이션 */
+.tab-btn.active,.select-btn.active,.rf-ox.active,.form-submit.enabled{background:var(--aurora);border-color:transparent;color:#3F3D4A;box-shadow:0 10px 20px -12px rgba(120,140,190,.7);}
+.yb-dot.on{background:var(--aurora);}
+.yb-intro .process-detail-body strong{background:linear-gradient(transparent 58%,rgba(205,239,230,.8) 58%,rgba(226,217,246,.8) 100%);}
+.notice-alert,.form-note-box,.calc-total-row,#form-preview,.notice-footer{background:var(--aurora-soft);}
+.notice-card-head{background:var(--aurora-soft);}
+.notice-num{background:var(--a-sky);}
+.faq-a-mark{background:var(--a-pink);}
+.calc-checkbox{accent-color:#9FCFC3;}
+
+/* 별 색: 민트 · 하늘 · 라벤더 · 핑크 섞어서 */
+.yb-stars i{color:#B9E3D8;}
+.yb-stars i:nth-child(2n){color:#BBD5F2;}
+.yb-stars i:nth-child(3n){color:#D2C6EE;}
+.yb-stars i:nth-child(4n){color:#F3C6D7;}
+.section-title::before{color:#A9DCCF;}
+.section-title::after{color:#F0BCD0;}
+.yb-profile::after{color:#BBD5F2;}
+.hero-badge::before{color:#A9DCCF;}
+.yb-intro::before{color:#F0BCD0;}
+.section-head::before{border-top-color:#CFEAE3;}
+.section-head::after{border-top-color:#EBD7E6;}
+
+/* ===================================================================
+   [시안 7] 안쪽은 깔끔하게: 하얀 카드 · 왼쪽 정렬 제목 · 선택은 짙은 회색
+   =================================================================== */
+:root{--c-ink:#34323E;--c-sub:#85829A;--c-line:#ECEAF2;--c-fill:#F6F6F9;--c-mint:#CFEFE6;}
+.hero,.section{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,1);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 40px -28px rgba(90,80,140,.35);}
+.hero::after,.section::after{display:none;}
+.section{border-radius:22px;padding:28px 30px 30px;margin-bottom:14px;}
+
+/* 제목: 왼쪽 정렬 + 가는 선 */
+.section-head,.section-head:not(#process *){justify-content:flex-start;gap:10px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--c-line);}
+.section-head::before,.section-head::after{display:none;}
+.section-title{justify-content:flex-start;font-size:19px;gap:8px;color:var(--c-ink);}
+.section-title::before{content:'✦';font-size:13px;color:#A9DCCF;}
+.section-title::after{display:none;}
+.portfolio-tabs{justify-content:flex-start;}
+
+/* 소개: 하얀 바탕 + 오른쪽 위에만 은은한 빛 */
+.hero{background:radial-gradient(420px 260px at 100% 0%,rgba(226,217,246,.45),transparent 70%),radial-gradient(360px 240px at 0% 100%,rgba(205,239,230,.4),transparent 70%),rgba(255,255,255,.95);border-radius:26px;}
+.yb-profile::before{border:1px solid var(--c-line);}
+.hero-profile{box-shadow:0 14px 30px -16px rgba(90,80,140,.45);}
+.hero-badge{background:#fff;border-color:var(--c-line);color:var(--c-sub);}
+.hero-tag::before,.hero-tags .hero-tag:nth-child(n)::before{background:var(--c-mint);}
+.hero-tag,.hero-tags .hero-tag:nth-child(n){border-color:var(--c-line) !important;}
+#process{background:var(--c-fill);border:none;}
+#process .section-head{border:none;padding:0;margin:0 0 8px;}
+#process .section-title{font-size:12.5px;color:var(--c-sub);}
+#process .section-title::before{content:'';width:6px;height:6px;border-radius:50%;background:#A9DCCF;}
+#process .process-step{border-color:var(--c-line);}
+#process .process-track .process-step:nth-child(n) .process-num{background:var(--c-fill) !important;color:var(--c-ink);}
+#process .process-track .process-step:last-child .process-num{background:var(--c-ink) !important;color:#fff;}
+.yb-intro{background:var(--c-fill);border:none;}
+.yb-intro::before{display:none;}
+.yb-intro .process-detail-body strong{background:linear-gradient(transparent 60%,rgba(207,239,230,.9) 60%);}
+
+/* 선택 · 버튼: 파스텔 대신 짙은 회색 (포인트만 또렷하게) */
+.tab-btn{background:#fff;border:1px solid var(--c-line);color:var(--c-sub);}
+.tab-btn:hover{background:var(--c-fill);transform:none;}
+.tab-btn.active,.select-btn.active,.rf-ox.active{background:var(--c-ink);border-color:var(--c-ink);color:#fff;box-shadow:none;}
+.form-submit.enabled{background:var(--c-ink);color:#fff;box-shadow:0 12px 22px -14px rgba(52,50,62,.8);}
+.yb-dot.on{background:var(--c-ink);}
+.yb-arrow svg{stroke:var(--c-ink);}
+.portfolio-item{border-color:var(--c-line);}
+
+/* 공지사항: 왼쪽 · 오른쪽 두 칸 */
+.notice-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;}
+.notice-alert{background:#FFF6F9;border:1px solid #F6DDE7;color:var(--c-ink);border-radius:14px;}
+.notice-alert-mark{color:#E9A9C1;}
+.notice-footer{background:var(--c-fill);border:none;border-radius:14px;}
+.notice-card,.faq-qa{border:1px solid var(--c-line);border-radius:14px;background:#fff;}
+.notice-card[open],.faq-qa[open]{border-color:#DCD8E8;box-shadow:0 12px 24px -18px rgba(90,80,140,.45);}
+.notice-card-head{background:#fff;text-align:left;padding:13px 44px 13px 16px;color:var(--c-ink);}
+.notice-card-head:hover,.faq-qa:hover{background:var(--c-fill);}
+.notice-card-body{text-align:left;padding:4px 16px 14px;}
+.notice-card-head::after,.faq-caret{color:var(--c-sub);}
+
+/* 자주 묻는 질문: 두 칸 */
+.faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;}
+.faq-q{justify-content:flex-start;text-align:left;padding:14px 44px 14px 14px;}
+.faq-q span:nth-child(2){text-align:left;}
+.faq-a{justify-content:flex-start;text-align:left;padding:0 14px 14px;}
+.notice-num{background:var(--c-fill);color:var(--c-ink);}
+.faq-a-mark{background:var(--c-mint);}
+
+/* 문의 양식: 왼쪽 작성 | 오른쪽 양식 내용 */
+#form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head head" "note note" "fields preview" "fields buttons";column-gap:26px;align-items:start;}
+#form > .section-head{grid-area:head;}
+#form > .form-note-box{grid-area:note;}
+#form > .form-grid{grid-area:fields;align-items:stretch;gap:14px;padding-right:26px;border-right:1px solid var(--c-line);}
+#form > #form-preview{grid-area:preview;margin-top:0;}
+#form > .form-button-row{grid-area:buttons;}
+.form-note-box{background:var(--c-fill);border:none;border-radius:14px;color:var(--c-ink);}
+.form-field{text-align:left;}
+.form-field label{text-align:left;margin-bottom:6px;}
+.rf-text-input{text-align:left;border:1px solid var(--c-line);}
+.rf-text-input:focus{border-color:#BDB7D3;}
+.select-btns{justify-content:flex-start;}
+#form-preview{background:var(--c-fill);border:none;border-radius:16px;font-size:13.5px;}
+.req{color:#E9A9C1;}
+
+/* 계산기 */
+.calc-item{border-color:var(--c-line);}
+.calc-item:has(.calc-checkbox:checked){background:var(--c-fill);border-color:#DCD8E8;}
+.calc-checkbox{accent-color:var(--c-ink);}
+.calc-total-row{background:var(--c-fill);border:none;border-radius:14px;}
+.calc-total-amount{color:var(--c-ink);}
+
+@media (max-width:760px){
+  .section{padding:22px 16px 24px;}
+  .notice-list,.faq-list{grid-template-columns:minmax(0,1fr);}
+  #form{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "note" "fields" "preview" "buttons";}
+  #form > .form-grid{padding-right:0;border-right:none;}
+  #form > #form-preview{margin-top:18px;}
+}
+
+/* 슬라이더 아래 전체 사진 모아보기 */
+.yb-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--c-line);}
+.yb-thumb{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:1px solid var(--c-line);background:var(--c-fill);padding:0;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s;opacity:.72;}
+.yb-thumb img,.yb-thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;}
+.yb-thumb:hover{opacity:1;transform:translateY(-2px);}
+.yb-thumb.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c-ink);}
+.yb-slider.single .yb-thumbs{display:none;}
+@media (max-width:760px){.yb-thumbs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}.yb-thumb{border-radius:10px;}}
+
+/* [최종] 제목 · 탭 가운데 정렬 */
+.section-head,.section-head:not(#process *){justify-content:center;}
+.section-title{justify-content:center;}
+.portfolio-tabs{justify-content:center;}
+#process .section-head{justify-content:flex-start;}
+@media (max-width:760px){#process .section-head{justify-content:center;}}
+.section-title::after{display:inline-block;content:'✦';font-family:Arial,sans-serif;font-size:13px;color:#F0BCD0;}
+#process .section-title::after{display:none;}
 </style>
 </head>
 <body>
@@ -481,7 +853,7 @@ img,video,iframe{max-width:100%;display:block;-webkit-user-drag:none;user-drag:n
 
 <!-- ============ 리뷰이벤트 / 보유아바타 ============ -->
 <section class="section" id="review">
-  <div class="section-head"><div class="section-icon"></div><div class="section-title" id="title-review">리뷰 이벤트</div></div>
+  <div class="section-head"><div class="section-icon"></div><div class="section-title" id="title-review">서비스 안내</div></div>
   <div class="portfolio-tabs" id="review-tabs"></div>
   <div id="review-groups"></div>
 </section>
@@ -1639,5 +2011,219 @@ function copyRigForm(btn){
   });
 })();
 </script>
+
+<script>
+/* ================= [리뉴얼 시안 7] 소개 영역 배치 + 포트폴리오 슬라이더 =================
+   새 문구 없음. 원래 있던 요소(작업 진행 순서, 설명 글)를 소개 영역으로 옮기기만 함.
+   시트에서 내용을 바꾸면 옮겨진 자리에서도 그대로 바뀜. */
+(function(){
+
+  /* 0) 반짝이는 별 장식 (글씨 없음, 장식만) */
+  function addStars(el, list){
+    if(!el || el.querySelector(':scope > .yb-stars')) return;
+    const box = document.createElement('div'); box.className = 'yb-stars'; box.setAttribute('aria-hidden', 'true');
+    list.forEach(([x, y, s, d]) => { const i = document.createElement('i'); i.textContent = '✦'; i.style.left = x + '%'; i.style.top = y + '%'; i.style.fontSize = s + 'px'; i.style.animationDelay = d + 's'; box.appendChild(i); });
+    el.insertBefore(box, el.firstChild);
+  }
+  /* 1) 소개 영역: 왼쪽 동그란 프로필 / 오른쪽 배지·이름·소개·태그·작업순서 / 아래 설명 카드 */
+  function layoutHero(){
+    const hero = document.getElementById('hero');
+    const proc = document.getElementById('process');
+    const body = document.getElementById('process-detail-body');
+    if(!hero || hero.querySelector('.yb-info')) return;
+    const img = hero.querySelector('.hero-profile');
+    const prof = document.createElement('div'); prof.className = 'yb-profile';
+    if(img) prof.appendChild(img);
+    const info = document.createElement('div'); info.className = 'yb-info';
+    ['hero-badge','hero-title','hero-desc','hero-tags'].forEach(id => { const el = document.getElementById(id); if(el) info.appendChild(el); });
+    if(proc) info.appendChild(proc);
+    const introWrap = document.createElement('div'); introWrap.className = 'yb-hero-intro';
+    if(body){ const intro = document.createElement('div'); intro.className = 'yb-card yb-intro'; intro.appendChild(body); introWrap.appendChild(intro); }
+    const inner = hero.querySelector('.hero-inner'); if(inner) inner.remove();
+    hero.appendChild(prof); hero.appendChild(info); if(body) hero.appendChild(introWrap);
+  }
+
+  /* 1-2) 탭 묶음 다시 나누기
+     · 위쪽 묶음(리뷰 이벤트 칸): 시트 "리뷰이벤트" 탭의 구분들 + 개인작 판매
+     · 포트폴리오: 닐로툰만
+     · 포트폴리오 2: 버츄얼 / API / 퀄리티업 / VR챗
+     시트·깃허브 폴더에서 새로 불러와도 이 자리로 들어가게 연결해 둠 */
+  const ROUTE = {
+    '버츄얼':'portfolio2-groups', 'API':'portfolio2-groups', '퀄리티업':'portfolio2-groups', 'VR챗':'portfolio2-groups',
+    '개인작 판매':'review-groups', '개인작판매':'review-groups'
+  };
+  function fixActive(tabs, wrap){
+    if(!tabs || !wrap) return;
+    const btns = tabs.querySelectorAll('.tab-btn'), panels = wrap.querySelectorAll('.portfolio-panel');
+    if(!btns.length) return;
+    let act = Array.prototype.find.call(btns, b => b.classList.contains('active')) || btns[0];
+    btns.forEach(b => b.classList.toggle('active', b === act));
+    panels.forEach(p => p.classList.toggle('active', p.dataset.tab === act.dataset.tab));
+  }
+  function regroup(){
+    Object.keys(ROUTE).forEach(name => {
+      const destWrap = document.getElementById(ROUTE[name]);
+      const destTabs = document.getElementById(ROUTE[name].replace('-groups', '-tabs'));
+      ['portfolio','portfolio2','review'].forEach(sec => {
+        const wrap = document.getElementById(sec + '-groups'), tabs = document.getElementById(sec + '-tabs');
+        if(!wrap || wrap === destWrap) return;
+        const panel = Array.prototype.find.call(wrap.querySelectorAll('.portfolio-panel'), p => p.dataset.tab === name);
+        const btn = tabs && Array.prototype.find.call(tabs.querySelectorAll('.tab-btn'), b => b.dataset.tab === name);
+        if(panel) destWrap.appendChild(panel);
+        if(btn){ const nb = btn.cloneNode(true); nb.classList.remove('active'); btn.remove(); destTabs.appendChild(nb); bindPortfolioTabButton(nb, destTabs, destWrap); }
+        fixActive(tabs, wrap);
+      });
+      fixActive(destTabs, destWrap);
+    });
+  }
+  if(typeof ensurePortfolioTab === 'function'){
+    const orig = ensurePortfolioTab;
+    window.ensurePortfolioTab = function(wrapId, group){ return orig(ROUTE[(group || '').trim()] || wrapId, group); };
+  }
+  regroup();
+  if(typeof renderFolderPortfolio === 'function'){
+    renderFolderPortfolio({ '버츄얼':'포트폴리오버츄얼', 'API':'포트폴리오API', '퀄리티업':'포트폴리오퀄리티업', 'VR챗':'포트폴리오VR챗' }, 'portfolio2-groups');
+    renderFolderPortfolio({ '개인작 판매':'포트폴리오2개인작판매' }, 'review-groups');
+  }
+
+  /* 2) 포트폴리오 슬라이더: PC는 가운데 큰 카드 + 양옆 작은 카드, 모바일은 한 장에 2개 */
+  const ARROW = d => `<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  function gapOf(row){ return parseFloat(getComputedStyle(row).columnGap) || 0; }
+  const isFlow = () => window.innerWidth > 760;
+  function items(row){ return Array.prototype.filter.call(row.children, el => el.classList.contains('portfolio-item')); }
+  function setCount(wrap, cur, pages){
+    wrap.classList.toggle('single', pages <= 1);
+    wrap.classList.toggle('many', pages > 10);
+    const dots = wrap.querySelector('.yb-dots');
+    if(dots.children.length !== pages){
+      dots.innerHTML = '';
+      for(let i = 0; i < pages; i++){
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'yb-dot'; b.setAttribute('aria-label', (i + 1) + ' / ' + pages);
+        b.addEventListener('click', () => wrap._goTo(i));
+        dots.appendChild(b);
+      }
+    }
+    Array.prototype.forEach.call(dots.children, (d, i) => d.classList.toggle('on', i === cur));
+    wrap.querySelector('.yb-count').textContent = (cur + 1) + ' / ' + pages;
+    const th = wrap.querySelector('.yb-thumbs');
+    if(th){ const per = isFlow() ? 1 : 2; Array.prototype.forEach.call(th.children, (t, i) => t.classList.toggle('on', Math.floor(i / per) === cur)); }
+    wrap.querySelector('.yb-prev').disabled = cur <= 0;
+    wrap.querySelector('.yb-next').disabled = cur >= pages - 1;
+  }
+  /* PC: 가운데 카드가 크게, 양옆 카드는 작아지고 흐려짐 */
+  function layoutFlow(wrap){
+    const row = wrap.querySelector('.portfolio-row');
+    const list = items(row);
+    if(!row.clientWidth) return;
+    wrap._cur = Math.max(0, Math.min(wrap._cur || 0, list.length - 1));
+    const cur = wrap._cur;
+    let h = 0;
+    list.forEach((el, i) => {
+      const o = i - cur, a = Math.abs(o);
+      el.classList.toggle('yb-cur', o === 0);
+      el.style.transform = 'translateX(' + (o * 56) + '%) scale(' + Math.max(0.6, 1 - a * 0.17) + ')';
+      el.style.zIndex = String(20 - a);
+      el.style.opacity = a > 2 ? '0' : '1';
+      el.style.filter = a ? 'blur(' + Math.min(3, a * 1.4) + 'px) saturate(.85)' : 'none';
+      el.style.pointerEvents = a > 2 ? 'none' : '';
+      h = Math.max(h, el.offsetHeight);
+    });
+    if(h) row.style.setProperty('--yb-h', (h + 40) + 'px');
+    setCount(wrap, cur, list.length);
+  }
+  /* 모바일: 옆으로 넘기는 2개씩 */
+  function layoutScroll(wrap){
+    const row = wrap.querySelector('.portfolio-row');
+    items(row).forEach(el => { el.style.transform = ''; el.style.zIndex = ''; el.style.opacity = ''; el.style.filter = ''; el.style.pointerEvents = ''; el.classList.remove('yb-cur'); });
+    if(!row.clientWidth) return;
+    const step = row.clientWidth + gapOf(row);
+    const pages = Math.max(1, Math.round((row.scrollWidth + gapOf(row)) / step));
+    setCount(wrap, Math.min(pages - 1, Math.round(row.scrollLeft / step)), pages);
+  }
+  function update(wrap){
+    const flow = isFlow();
+    wrap.classList.toggle('yb-flow', flow);
+    if(flow) layoutFlow(wrap); else layoutScroll(wrap);
+  }
+  function enhance(row){
+    if(row.dataset.ybSlider) return;
+    row.dataset.ybSlider = '1';
+    const wrap = document.createElement('div'); wrap.className = 'yb-slider';
+    const stage = document.createElement('div'); stage.className = 'yb-stage';
+    row.parentNode.insertBefore(wrap, row);
+    stage.appendChild(row); wrap.appendChild(stage);
+    const prev = document.createElement('button'); prev.type = 'button'; prev.className = 'yb-arrow yb-prev'; prev.setAttribute('aria-label', '이전'); prev.innerHTML = ARROW('M15 5l-7 7 7 7');
+    const next = document.createElement('button'); next.type = 'button'; next.className = 'yb-arrow yb-next'; next.setAttribute('aria-label', '다음'); next.innerHTML = ARROW('M9 5l7 7-7 7');
+    stage.appendChild(prev); stage.appendChild(next);
+    const bar = document.createElement('div'); bar.className = 'yb-bar';
+    bar.innerHTML = '<div class="yb-dots"></div><span class="yb-count"></span>';
+    wrap.appendChild(bar);
+    /* 슬라이더 아래 전체 사진 모아보기 (누르면 그 사진으로 이동) */
+    const list = items(row);
+    if(list.length >= 3){
+      const thumbs = document.createElement('div'); thumbs.className = 'yb-thumbs';
+      list.forEach((it, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'yb-thumb'; b.setAttribute('aria-label', (i + 1) + ' / ' + list.length);
+        const media = it.querySelector('img, video, iframe');
+        if(media && media.tagName === 'IMG'){ const im = document.createElement('img'); im.src = media.getAttribute('src'); im.alt = ''; im.loading = 'lazy'; b.appendChild(im); }
+        else if(media && media.tagName === 'VIDEO'){ const v = document.createElement('video'); const s = media.querySelector('source'); v.src = (s && s.getAttribute('src')) || media.getAttribute('src') || ''; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = 'metadata'; b.appendChild(v); }
+        else if(media && media.tagName === 'IFRAME'){ const m = (media.getAttribute('src') || '').match(/embed\/([\w-]{6,})/); const im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; if(m) im.src = 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg'; b.appendChild(im); }
+        b.addEventListener('click', () => {
+          if(isFlow()) wrap._goTo(i);
+          else { const left = it.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft; row.scrollTo({ left, behavior: 'smooth' }); }
+        });
+        thumbs.appendChild(b);
+      });
+      wrap.appendChild(thumbs);
+    }
+    wrap._cur = 0;
+    wrap._goTo = i => {
+      if(isFlow()){ wrap._cur = i; layoutFlow(wrap); }
+      else { row.scrollTo({ left: i * (row.clientWidth + gapOf(row)), behavior: 'smooth' }); }
+    };
+    const go = dir => {
+      if(isFlow()){ wrap._goTo((wrap._cur || 0) + dir); }
+      else { row.scrollBy({ left: dir * (row.clientWidth + gapOf(row)), behavior: 'smooth' }); }
+    };
+    /* PC: 옆 카드를 누르면 그 카드가 가운데로 옴 (가운데 카드를 누르면 원래처럼 크게 보기) */
+    row.addEventListener('click', e => {
+      if(!isFlow()) return;
+      const it = e.target.closest('.portfolio-item');
+      if(!it) return;
+      const i = items(row).indexOf(it);
+      if(i !== wrap._cur){ e.stopPropagation(); e.preventDefault(); wrap._goTo(i); }
+    }, true);
+    /* PC: 손가락/마우스로 밀어서 넘기기 */
+    let sx = null;
+    stage.addEventListener('pointerdown', e => { sx = e.clientX; });
+    stage.addEventListener('pointerup', e => { if(sx === null || !isFlow()) return; const dx = e.clientX - sx; sx = null; if(Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); });
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    let t; row.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => update(wrap), 60); }, { passive: true });
+    update(wrap);
+  }
+  function scan(){
+    document.querySelectorAll('.portfolio-row').forEach(enhance);
+    document.querySelectorAll('.yb-slider').forEach(update);
+  }
+
+  function start(){
+    layoutHero();
+    addStars(document.getElementById('hero'), [[3,8,14,0],[96,6,18,1.2],[90,78,11,2.1],[22,90,9,.6],[60,4,10,1.8],[47,92,12,2.6],[98,45,9,.9]]);
+    document.querySelectorAll('.section').forEach((sec, k) => {
+      if(sec.id === 'process') return;
+      addStars(sec, k % 2 ? [[4,10,11,.4],[95,88,13,1.6],[93,14,8,2.4]] : [[96,9,12,.8],[3,86,10,2],[6,40,7,1.3]]);
+    });
+    scan();
+    let pending;
+    new MutationObserver(() => { clearTimeout(pending); pending = setTimeout(scan, 80); })
+      .observe(document.querySelector('.page') || document.body, { childList: true, subtree: true });
+    document.addEventListener('click', e => { if(e.target.closest('.tab-btn')) setTimeout(scan, 30); });
+    window.addEventListener('resize', () => { clearTimeout(pending); pending = setTimeout(scan, 120); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+
 </body>
 </html>
