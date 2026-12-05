@@ -913,6 +913,81 @@ body,.amcm-nav{font-family:'Aggravo','Gowun Dodum',-apple-system,sans-serif;font
 .faq-qa[open] .faq-q{color:#4F7FA3;}
 .rf-text-input:focus{border-color:#9CCDEE;box-shadow:0 0 0 3px rgba(181,221,246,.35);}
 .section-head{border-bottom-color:#E6EEF6;}
+
+/* [최종 5] 양식 버튼: 복사하기(연한 회색) | 복사하고 문의하기(원래 짙은 색) */
+#form .form-submit{border-radius:18px;}
+#form .form-submit.enabled{background:#F1F0F5;color:#34323E;border:1px solid #E4E2EC;box-shadow:none;}
+#form .form-submit.enabled:hover{background:#E9E8F0;}
+.yb-ask{border-radius:18px;}
+.yb-ask.enabled{background:#34323E;color:#fff;box-shadow:0 12px 22px -14px rgba(52,50,62,.8);}
+.yb-ask.enabled:hover{transform:scale(1.02);filter:brightness(1.08);}
+
+/* ===================================================================
+   [최종 6] 메인에 변화 주기 — 위는 가운데, 아래는 좌(작업순서) · 우(소개 글) 두 칸
+   =================================================================== */
+.hero{display:grid !important;grid-template-columns:270px minmax(0,1fr);grid-template-areas:"prof prof" "badge badge" "name name" "desc desc" "tags tags" "proc intro";column-gap:16px;row-gap:0;align-items:stretch;}
+.yb-info{display:contents;}
+.yb-profile{grid-area:prof;justify-self:center;margin-bottom:18px;}
+.hero-badge{grid-area:badge;justify-self:center;}
+.hero h1{grid-area:name;}
+.hero p{grid-area:desc;}
+.hero-tags{grid-area:tags;justify-content:center;margin-bottom:26px;}
+#process{grid-area:proc;max-width:none;margin:0;text-align:left;}
+.yb-hero-intro{grid-area:intro;display:flex;}
+/* 태그: 살짝씩 기울어진 스티커 느낌 */
+.hero-tags .hero-tag:nth-child(4n+1){transform:rotate(-3deg);}
+.hero-tags .hero-tag:nth-child(4n+2){transform:rotate(2deg) translateY(2px);}
+.hero-tags .hero-tag:nth-child(4n+3){transform:rotate(-1.5deg) translateY(-1px);}
+.hero-tags .hero-tag:nth-child(4n+4){transform:rotate(3deg);}
+.hero-tags .hero-tag:hover{transform:rotate(0) scale(1.05);}
+/* 왼쪽: 세로 작업순서 */
+#process .section-head{justify-content:flex-start !important;margin:0 0 14px 2px;}
+#process .process-track{flex-direction:column;align-items:stretch;gap:12px;}
+#process .process-track::before{left:15px;right:auto;top:16px;bottom:16px;width:2px;height:auto;background:linear-gradient(180deg,#CFEFE6,#D3E6FA,#E2D9F6,#F9DCE7);}
+#process .process-step{flex-direction:row;justify-content:flex-start;gap:12px;flex:none;}
+#process .process-step:hover{transform:translateX(3px);}
+#process .process-label{text-align:left;font-size:13.5px;}
+/* 오른쪽: 소개 글 카드 (왼쪽 정렬 + 큰 따옴표 장식) */
+.yb-intro{flex:1;margin:0;text-align:left;padding:30px 28px 22px 30px;display:flex;align-items:center;}
+.yb-intro::before{content:'\201C';top:6px;left:18px;transform:none;width:auto;height:auto;border:none;background:none;font-family:Georgia,serif;font-size:64px;line-height:1;color:#D7E8F6;}
+.yb-intro .process-detail-body,.yb-intro .process-detail-body p{text-align:left;}
+.yb-intro .process-detail-body{position:relative;z-index:1;padding-left:6px;}
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"prof" "badge" "name" "desc" "tags" "proc" "intro";row-gap:0;}
+  #process{margin-bottom:12px;}
+  .yb-intro{padding:26px 18px 16px 22px;}
+  .yb-intro .process-detail-body p{font-size:13px;}
+}
+
+/* ===================================================================
+   [최종 7] 메인 구성: 왼쪽(프로필 · 오픈날짜 · 이름) | 오른쪽(소개 · 태그 · 작업순서 · 설명)
+   =================================================================== */
+.hero.yb-split{display:grid !important;grid-template-columns:250px minmax(0,1fr);grid-template-areas:none;gap:0 30px;align-items:center;padding:40px 36px 34px;}
+.yb-split .yb-left{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 26px 10px 0;border-right:1px solid var(--c-line);align-self:stretch;justify-content:center;}
+.yb-split .yb-left .yb-profile{margin:0 0 16px;}
+.yb-split .yb-left .hero-badge{margin:0 0 8px;}
+.yb-split .yb-left h1{margin:0;font-size:40px;}
+.yb-split .yb-right{display:flex;flex-direction:column;align-items:flex-start;min-width:0;}
+.yb-split .yb-right p{text-align:left;margin:0 0 12px;}
+.yb-split .yb-right .hero-tags{justify-content:flex-start;margin:0 0 20px;}
+.yb-split .yb-bottom{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;width:100%;}
+.yb-split .yb-bottom #process{grid-area:auto;}
+.yb-split .yb-bottom .yb-hero-intro{grid-area:auto;}
+@media (max-width:760px){
+  .hero.yb-split{grid-template-columns:minmax(0,1fr);padding:30px 16px 20px;gap:18px;}
+  .yb-split .yb-left{border-right:none;border-bottom:1px solid var(--c-line);padding:0 0 18px;}
+  .yb-split .yb-left h1{font-size:34px;}
+  .yb-split .yb-right{align-items:center;}
+  .yb-split .yb-right p{text-align:center;}
+  .yb-split .yb-right .hero-tags{justify-content:center;}
+  .yb-split .yb-bottom{grid-template-columns:minmax(0,1fr);}
+}
+.yb-split .yb-right > #hero-desc{order:1 !important;}
+.yb-split .yb-right > #hero-tags{order:2 !important;}
+.yb-split .yb-right > .yb-bottom{order:3 !important;}
+.yb-split .yb-left > .yb-profile{order:1 !important;}
+.yb-split .yb-left > .hero-badge{order:2 !important;}
+.yb-split .yb-left > h1{order:3 !important;}
 </style>
 </head>
 <body>
@@ -2347,7 +2422,7 @@ function copyRigForm(btn){
     const text = document.getElementById('form-preview').textContent;
     const done = () => {
       toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800);
-      if(window.parent && window.parent !== window){ window.parent.postMessage({ type: 'openInquiry' }, '*'); }
+      if(window.parent && window.parent !== window){ window.parent.postMessage({ type: 'openInquiry', text: text }, '*'); }
     };
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(done); } else { done(); }
   });
@@ -2370,6 +2445,32 @@ function copyRigForm(btn){
       if(rows.length) renderPortfolio(rows, 'review-groups'); else tryNext(k + 1);
     }).catch(() => tryNext(k + 1));
   })(0);
+})();
+</script>
+
+
+<script>
+/* [최종 7] 메인 구성: 왼쪽 묶음 / 오른쪽 묶음으로 나누기 (글씨는 그대로, 자리만 옮김) */
+(function(){
+  function split(){
+    const hero = document.getElementById('hero');
+    if(!hero || hero.classList.contains('yb-split')) return;
+    const prof = hero.querySelector('.yb-profile'), badge = document.getElementById('hero-badge'), name = document.getElementById('hero-title');
+    const desc = document.getElementById('hero-desc'), tags = document.getElementById('hero-tags'), proc = document.getElementById('process');
+    const intro = hero.querySelector('.yb-hero-intro');
+    if(!prof || !name) return;
+    const left = document.createElement('div'); left.className = 'yb-left';
+    [prof, badge, name].forEach(el => { if(el) left.appendChild(el); });
+    const right = document.createElement('div'); right.className = 'yb-right';
+    [desc, tags].forEach(el => { if(el) right.appendChild(el); });
+    const bottom = document.createElement('div'); bottom.className = 'yb-bottom';
+    [proc, intro].forEach(el => { if(el) bottom.appendChild(el); });
+    right.appendChild(bottom);
+    const info = hero.querySelector('.yb-info'); if(info) info.remove();
+    hero.appendChild(left); hero.appendChild(right);
+    hero.classList.add('yb-split');
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', split); else setTimeout(split, 0);
 })();
 </script>
 
