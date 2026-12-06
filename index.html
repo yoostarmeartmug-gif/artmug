@@ -1017,6 +1017,41 @@ body,.amcm-nav{font-family:'Aggravo','Gowun Dodum',-apple-system,sans-serif;font
 @media (max-width:760px){
   #portfolio2 .yb-slider .portfolio-row{grid-auto-columns:calc(46% - 5px) !important;}
 }
+
+/* [최종 9] 별: 칸마다 한 가지 파스텔 색 */
+.yb-stars i,.yb-stars i:nth-child(n){color:var(--yb-star,#C3B4EA) !important;}
+.section .section-title::before,.section .section-title::after{color:var(--yb-star,#C3B4EA) !important;}
+.yb-profile::after{color:var(--yb-star,#9CCBEE);}
+
+/* ===================================================================
+   [최종 10] 메인 왼쪽: 명찰(ID 카드) 느낌 프로필 카드 — 장식 없이 깔끔하게
+   =================================================================== */
+.yb-split .yb-left h1,.hero h1{white-space:nowrap !important;overflow-wrap:normal !important;word-break:keep-all !important;}
+.yb-split .yb-left{position:relative;align-self:center !important;border-right:none !important;margin:0 6px 0 0;padding:44px 22px 24px !important;border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,#EAF3FB 0,#EAF3FB 118px,#fff 118px) !important;box-shadow:0 22px 44px -30px rgba(80,90,140,.55),0 0 0 1px #E9EDF4;}
+.yb-split .yb-left::before{content:'';position:absolute;top:14px;left:50%;width:46px;height:9px;margin-left:-23px;border-radius:999px;background:#fff;box-shadow:inset 0 1px 2px rgba(80,90,140,.25);}
+.yb-split .yb-left::after{display:none;}
+.yb-split .yb-left > *{position:relative;z-index:1;}
+.yb-profile{width:150px !important;height:150px !important;padding:0 !important;border-radius:22px !important;background:#fff !important;animation:none !important;box-shadow:0 0 0 5px #fff,0 14px 28px -16px rgba(80,90,150,.6) !important;}
+.yb-profile::before,.yb-profile::after{display:none !important;}
+.yb-profile > .hero-profile{border-radius:22px !important;border:none !important;animation:none !important;box-shadow:none !important;}
+.yb-split .yb-left .yb-profile{margin:0 0 18px !important;}
+.yb-split .yb-left h1{font-size:28px !important;margin:0 0 4px !important;}
+.yb-split .yb-left h1::before{display:none !important;}
+.yb-split .yb-left .hero-badge{order:4 !important;margin:10px 0 0 !important;padding:7px 14px;font-size:10px;letter-spacing:.18em;background:#F5F7FA;border:none;color:#7A889A;border-radius:8px;}
+.yb-split .yb-left .hero-badge::before{display:none;}
+.yb-split .yb-left > h1 + .hero-badge,.yb-split .yb-left .hero-badge{box-shadow:none;}
+@media (max-width:760px){
+  .yb-split .yb-left{margin:0 0 4px;border-bottom:none !important;width:100%;max-width:300px;justify-self:center;align-self:center !important;}
+  .yb-profile{width:130px !important;height:130px !important;}
+  .yb-split .yb-left{background:linear-gradient(180deg,#EAF3FB 0,#EAF3FB 102px,#fff 102px) !important;}
+  .yb-split .yb-left h1{font-size:24px !important;}
+}
+
+/* [최종 11] 보유아바타 탭: 보유 에셋 전체 보기 버튼 */
+.yb-assets-link{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:18px auto 0;padding:13px 22px;border-radius:14px;background:#34323E;color:#fff !important;text-decoration:none;font-family:'Aggravo',sans-serif;font-weight:500;font-size:14px;box-shadow:0 12px 22px -14px rgba(52,50,62,.8);transition:transform .2s;}
+.yb-assets-link:hover{transform:translateY(-2px);}
+.yb-assets-link .n{padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px;}
 </style>
 </head>
 <body>
@@ -2228,6 +2263,10 @@ function copyRigForm(btn){
     const box = document.createElement('div'); box.className = 'yb-stars'; box.setAttribute('aria-hidden', 'true');
     list.forEach(([x, y, s, d]) => { const i = document.createElement('i'); i.textContent = '✦'; i.style.left = x + '%'; i.style.top = y + '%'; i.style.fontSize = s + 'px'; i.style.animationDelay = d + 's'; box.appendChild(i); });
     el.insertBefore(box, el.firstChild);
+    /* 칸마다 별 색 하나로 통일 (칸끼리는 서로 다른 파스텔) */
+    const PAL = ['#A9DCCF', '#9CCBEE', '#C3B4EA', '#F0B8CC', '#F2C9A4', '#B8D99A', '#9FD5E0', '#E3B6E0'];
+    const idx = Array.prototype.indexOf.call(document.querySelectorAll('.hero, .section'), el);
+    el.style.setProperty('--yb-star', PAL[(idx < 0 ? 0 : idx) % PAL.length]);
   }
   /* 1) 소개 영역: 왼쪽 동그란 프로필 / 오른쪽 배지·이름·소개·태그·작업순서 / 아래 설명 카드 */
   function layoutHero(){
@@ -2320,11 +2359,15 @@ function copyRigForm(btn){
     const row = wrap.querySelector('.portfolio-row');
     const list = items(row);
     if(!row.clientWidth) return;
-    wrap._cur = Math.max(0, Math.min(wrap._cur || 0, list.length - 1));
+    const n = list.length;
+    /* 무한 슬라이드: 마지막 다음은 첫 장, 첫 장 이전은 마지막 장 */
+    wrap._cur = n ? (((wrap._cur || 0) % n) + n) % n : 0;
     const cur = wrap._cur;
     let h = 0;
     list.forEach((el, i) => {
-      const o = i - cur, a = Math.abs(o);
+      let o = i - cur;
+      if(n > 2){ if(o > Math.floor(n / 2)) o -= n; if(o < -Math.floor((n - 1) / 2)) o += n; }
+      const a = Math.abs(o);
       el.classList.toggle('yb-cur', o === 0);
       el.style.transform = 'translateX(' + (o * 56) + '%) scale(' + Math.max(0.6, 1 - a * 0.17) + ')';
       el.style.zIndex = String(20 - a);
@@ -2335,6 +2378,7 @@ function copyRigForm(btn){
     });
     if(h) row.style.setProperty('--yb-h', (h + 40) + 'px');
     setCount(wrap, cur, list.length);
+    if(n > 1){ wrap.querySelector('.yb-prev').disabled = false; wrap.querySelector('.yb-next').disabled = false; }
   }
   /* 모바일: 옆으로 넘기는 2개씩 */
   function layoutScroll(wrap){
@@ -2344,6 +2388,7 @@ function copyRigForm(btn){
     const step = row.clientWidth + gapOf(row);
     const pages = Math.max(1, Math.round((row.scrollWidth + gapOf(row)) / step));
     setCount(wrap, Math.min(pages - 1, Math.round(row.scrollLeft / step)), pages);
+    if(wrap.closest('#portfolio') && pages > 1){ wrap.querySelector('.yb-prev').disabled = false; wrap.querySelector('.yb-next').disabled = false; }
   }
   function update(wrap){
     const flow = isFlow(wrap);
@@ -2388,7 +2433,12 @@ function copyRigForm(btn){
     };
     const go = dir => {
       if(isFlow(wrap)){ wrap._goTo((wrap._cur || 0) + dir); }
-      else { row.scrollBy({ left: dir * (row.clientWidth + gapOf(row)), behavior: 'smooth' }); }
+      else {
+        const max = row.scrollWidth - row.clientWidth;
+        if(wrap.closest('#portfolio') && dir > 0 && row.scrollLeft >= max - 4) row.scrollTo({ left: 0, behavior: 'smooth' });
+        else if(wrap.closest('#portfolio') && dir < 0 && row.scrollLeft <= 4) row.scrollTo({ left: max, behavior: 'smooth' });
+        else row.scrollBy({ left: dir * (row.clientWidth + gapOf(row)), behavior: 'smooth' });
+      }
     };
     /* PC: 옆 카드를 누르면 그 카드가 가운데로 옴 (가운데 카드를 누르면 원래처럼 크게 보기) */
     row.addEventListener('click', e => {
@@ -2534,6 +2584,33 @@ function copyRigForm(btn){
     document.addEventListener('click', e => { if(e.target.closest('#portfolio2 .tab-btn')) setTimeout(() => { document.querySelectorAll('#portfolio2 .yb-slider').forEach(w => { w.dataset.ybProg && w.querySelector('.portfolio-row').dispatchEvent(new Event('scroll')); }); }, 60); });
   };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 50)); else setTimeout(start, 50);
+})();
+</script>
+
+
+<script>
+/* 이름이 칸보다 길면 글씨를 조금씩 줄여서 한 줄에 맞춤 */
+(function(){function fit(){var h=document.getElementById('hero-title');if(!h||!h.parentElement)return;h.style.fontSize='';var max=h.parentElement.clientWidth-8;var fs=parseFloat(getComputedStyle(h).fontSize);var n=0;while(h.scrollWidth>max&&fs>16&&n<40){fs-=1;h.style.setProperty('font-size',fs+'px','important');n++;}}
+window.addEventListener('load',function(){setTimeout(fit,300);});window.addEventListener('resize',fit);setTimeout(fit,1200);setTimeout(fit,3000);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(fit,100);});
+var t=document.getElementById('hero-title');if(t)new MutationObserver(function(){setTimeout(fit,50);}).observe(t,{childList:true,characterData:true,subtree:true});})();
+</script>
+
+<script>
+/* [최종 11] "보유" 가 들어간 탭(보유아바타) 아래에 보유 BOOTH 에셋 페이지로 가는 버튼 */
+(function(){
+  let total = '';
+  fetch('assets.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(d => { if(d && d.items){ total = d.items.length.toLocaleString(); scan(); } }).catch(() => {});
+  function scan(){
+    document.querySelectorAll('#review-groups .portfolio-panel').forEach(p => {
+      if(!/보유/.test(p.dataset.tab || '')) return;
+      let a = p.querySelector('.yb-assets-link');
+      if(!a){ a = document.createElement('a'); a.className = 'yb-assets-link'; a.href = 'assets.html'; a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a); }
+      a.innerHTML = '보유 BOOTH 에셋 전체 보기' + (total ? ' <span class="n">' + total + '개</span>' : '') + ' →';
+    });
+  }
+  const start = () => { scan(); const g = document.getElementById('review-groups'); if(g) new MutationObserver(() => setTimeout(scan, 80)).observe(g, { childList: true, subtree: true }); };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUSTARME · 보유 BOOTH 에셋</title>
+<style>
+@font-face{font-family:'Aggravo';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroL.woff') format('woff');font-weight:300;font-display:swap;}
+@font-face{font-family:'Aggravo';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroM.woff') format('woff');font-weight:500;font-display:swap;}
+@font-face{font-family:'Aggravo';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroB.woff') format('woff');font-weight:700;font-display:swap;}
+*{box-sizing:border-box;}
+:root{--ink:#34323E;--sub:#85829A;--line:#ECEAF2;--fill:#F6F6F9;}
+body{margin:0;font-family:'Aggravo','Gowun Dodum',-apple-system,sans-serif;font-weight:300;color:var(--ink);
+  background:radial-gradient(900px 600px at 8% 0%,rgba(205,239,230,.7),transparent 60%),radial-gradient(800px 600px at 95% 6%,rgba(226,217,246,.75),transparent 60%),radial-gradient(900px 700px at 90% 60%,rgba(249,220,231,.5),transparent 60%),linear-gradient(180deg,#F6F8FC,#F8F6FC);min-height:100vh;}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px;}
+.top{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.95);border-radius:22px;padding:22px 26px;box-shadow:0 18px 40px -28px rgba(90,80,140,.4);}
+.top .ttl{font-weight:700;font-size:22px;margin:0 0 4px;}
+.top .ttl small{display:block;font-size:11px;letter-spacing:.2em;color:#7A889A;font-weight:500;margin-top:4px;}
+.top p{margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--sub);}
+.back{margin-left:auto;flex:none;padding:10px 16px;border-radius:12px;background:var(--fill);color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;}
+.panel{margin-top:14px;background:rgba(255,255,255,.95);border-radius:22px;padding:20px 22px;box-shadow:0 18px 40px -28px rgba(90,80,140,.4);}
+.count{font-size:13px;color:var(--sub);margin-bottom:12px;}
+.count b{color:var(--ink);font-weight:700;}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.cat{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);font:500 13px 'Aggravo',sans-serif;cursor:pointer;}
+.cat .n{opacity:.6;margin-left:4px;font-weight:300;}
+.cat.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.row label{font-size:13px;font-weight:500;}
+select,input[type=search]{font:300 14px 'Aggravo',sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);}
+input[type=search]{flex:1;min-width:200px;}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:16px;}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(90,80,140,.55);}
+.thumb{position:relative;aspect-ratio:1/1;background:var(--fill);}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.badge{position:absolute;top:8px;left:8px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.92);font-size:11px;font-weight:500;}
+.new{position:absolute;top:8px;right:8px;padding:4px 8px;border-radius:999px;background:#34323E;color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;}
+.name{font-size:13px;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px;}
+.shop{font-size:11.5px;color:var(--sub);}
+.own{align-self:flex-start;padding:3px 8px;border-radius:6px;background:#EEF6FB;color:#4F7FA3;font-size:11px;font-weight:500;}
+.avs{display:flex;flex-wrap:wrap;gap:4px;}
+.av{padding:2px 7px;border-radius:6px;background:var(--fill);font-size:10.5px;color:#6E6A80;}
+.empty{padding:40px 0;text-align:center;color:var(--sub);}
+.more{height:1px;}
+@media (max-width:640px){
+  .top{flex-wrap:wrap;padding:18px;}
+  .back{margin-left:0;}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .panel{padding:16px 14px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 class="ttl">YOUSTARME 보유 BOOTH 에셋<small>BOOTH ITEMS I OWN</small></h1>
+      <p>작가가 가지고 있는 BOOTH 아이템이에요. 누르면 BOOTH 상품 페이지로 이동해요.<br>여기 없는 파츠는 BOOTH 선물하기(Gift)로 보내주셔야 해요.</p>
+    </div>
+    <a class="back" href="./">← 페이지로 돌아가기</a>
+  </header>
+
+  <section class="panel">
+    <div class="count" id="count">불러오는 중…</div>
+    <div class="cats" id="cats"></div>
+    <div class="row">
+      <label for="av">대응 아바타</label>
+      <select id="av"><option value="">전체</option></select>
+      <label for="sort">정렬</label>
+      <select id="sort"><option value="new">신상순</option><option value="name">이름순</option></select>
+      <input type="search" id="q" placeholder="아이템 이름 · 샵 검색">
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>조건에 맞는 아이템이 없어요.</div>
+    <div class="more" id="more"></div>
+  </section>
+</div>
+<script>
+(function(){
+  const CAT_ORDER = ['헤어','의상','메이크업','눈 텍스처','텍스처','악세서리','소품','아바타','모션','기타'];
+  const NEW_DAYS = 60;
+  const PAGE = 48;
+  let all = [], view = [], shown = 0, cat = '';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const now = Date.now();
+
+  fetch('assets.json?v=' + Date.now()).then(r => r.json()).then(data => {
+    const F = data.fields;
+    all = data.items.map(a => { const o = {}; F.forEach((f, i) => o[f] = a[i]); o.isNew = o.published && (now - Date.parse(o.published)) / 864e5 <= NEW_DAYS; return o; });
+    buildFilters();
+    apply();
+  }).catch(() => { $('count').textContent = '목록을 불러오지 못했어요.'; });
+
+  function buildFilters(){
+    const cnt = {}; all.forEach(a => cnt[a.cat] = (cnt[a.cat] || 0) + 1);
+    const cats = [['', '전체', all.length]].concat(CAT_ORDER.filter(c => cnt[c]).map(c => [c, c, cnt[c]]));
+    $('cats').innerHTML = cats.map(([v, l, n]) => `<button type="button" class="cat${v === cat ? ' on' : ''}" data-v="${esc(v)}">${esc(l)}<span class="n">${n}</span></button>`).join('');
+    $('cats').onclick = e => { const b = e.target.closest('.cat'); if(!b) return; cat = b.dataset.v; [...$('cats').children].forEach(x => x.classList.toggle('on', x === b)); apply(); };
+    const avc = {}; all.forEach(a => (a.avatars || []).forEach(v => avc[v] = (avc[v] || 0) + 1));
+    $('av').innerHTML = '<option value="">전체</option>' + Object.keys(avc).sort((x, y) => avc[y] - avc[x]).map(v => `<option value="${esc(v)}">${esc(v)} (${avc[v]})</option>`).join('');
+    $('av').onchange = apply; $('sort').onchange = apply;
+    let t; $('q').oninput = () => { clearTimeout(t); t = setTimeout(apply, 200); };
+  }
+
+  function apply(){
+    const av = $('av').value, q = $('q').value.trim().toLowerCase(), sort = $('sort').value;
+    view = all.filter(a => (!cat || a.cat === cat) && (!av || (a.avatars || []).includes(av)) && (!q || (a.title + ' ' + a.shop).toLowerCase().includes(q)));
+    if(sort === 'name') view.sort((x, y) => x.title.localeCompare(y.title)); else view.sort((x, y) => (y.published || '').localeCompare(x.published || ''));
+    $('count').innerHTML = `<b>${view.length.toLocaleString()}</b>개`;
+    $('grid').innerHTML = ''; shown = 0; $('empty').hidden = view.length > 0;
+    more();
+  }
+
+  function card(a){
+    const avs = a.avatars || [];
+    const own = (a.owned || []).length ? (a.owned[0] === '전체' ? '보유: 전체 포함' : '보유: ' + a.owned.slice(0, 2).join(', ') + ' 버전') : '';
+    return `<a class="card" href="https://booth.pm/ko/items/${a.id}" target="_blank" rel="noopener">
+      <div class="thumb">${a.thumb ? `<img loading="lazy" src="https://booth.pximg.net/c/300x300_a2_g5/${esc(a.thumb)}" alt="">` : ''}<span class="badge">${esc(a.cat)}</span>${a.isNew ? '<span class="new">NEW</span>' : ''}</div>
+      <div class="body"><div class="name">${esc(a.title)}</div><div class="shop">${esc(a.shop)}</div>${own ? `<span class="own">${esc(own)}</span>` : ''}
+      ${avs.length ? `<div class="avs">${avs.slice(0, 6).map(v => `<span class="av">${esc(v)}</span>`).join('')}${avs.length > 6 ? `<span class="av">+${avs.length - 6}</span>` : ''}</div>` : ''}</div></a>`;
+  }
+
+  function more(){
+    if(shown >= view.length) return;
+    $('grid').insertAdjacentHTML('beforeend', view.slice(shown, shown + PAGE).map(card).join(''));
+    shown += PAGE;
+  }
+  new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)) more(); }, { rootMargin: '600px' }).observe($('more'));
+})();
+</script>
+</body>
+</html>
