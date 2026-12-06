@@ -1052,6 +1052,19 @@ body,.amcm-nav{font-family:'Aggravo','Gowun Dodum',-apple-system,sans-serif;font
 .yb-assets-link{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:18px auto 0;padding:13px 22px;border-radius:14px;background:#34323E;color:#fff !important;text-decoration:none;font-family:'Aggravo',sans-serif;font-weight:500;font-size:14px;box-shadow:0 12px 22px -14px rgba(52,50,62,.8);transition:transform .2s;}
 .yb-assets-link:hover{transform:translateY(-2px);}
 .yb-assets-link .n{padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px;}
+
+/* [최종 12] 메인 명찰 카드 아래: 보유 에셋 바로가기 */
+.yb-left .yb-assets-top{order:6 !important;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:16px 0 0;padding:12px 14px;border-radius:14px;background:#34323E;color:#fff !important;text-decoration:none;font-family:'Aggravo',sans-serif;font-weight:500;font-size:13.5px;box-shadow:0 12px 22px -14px rgba(52,50,62,.8);transition:transform .2s;white-space:nowrap;}
+.yb-left .yb-assets-top:hover{transform:translateY(-2px);}
+.yb-left .yb-assets-top .n{padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.16);font-size:11.5px;}
+
+/* [최종 13] 보유 에셋 버튼: 명찰 카드 밖, 바로 아래 */
+.hero.yb-split > .yb-leftcol{display:flex;flex-direction:column;align-items:stretch;gap:14px;align-self:center;min-width:0;}
+.yb-leftcol > .yb-left{margin:0 !important;align-self:stretch !important;width:auto !important;max-width:none !important;}
+.yb-leftcol > .yb-assets-top{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:0;padding:13px 14px;border-radius:16px;background:#34323E;color:#fff !important;text-decoration:none;font-family:'Aggravo',sans-serif;font-weight:500;font-size:13.5px;box-shadow:0 14px 24px -14px rgba(52,50,62,.8);transition:transform .2s;white-space:nowrap;}
+.yb-leftcol > .yb-assets-top:hover{transform:translateY(-2px);}
+.yb-leftcol > .yb-assets-top .n{padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.16);font-size:11.5px;}
+@media (max-width:760px){.hero.yb-split > .yb-leftcol{width:100%;max-width:300px;justify-self:center;align-self:center;}}
 </style>
 </head>
 <body>
@@ -2605,11 +2618,21 @@ var t=document.getElementById('hero-title');if(t)new MutationObserver(function()
     document.querySelectorAll('#review-groups .portfolio-panel').forEach(p => {
       if(!/보유/.test(p.dataset.tab || '')) return;
       let a = p.querySelector('.yb-assets-link');
-      if(!a){ a = document.createElement('a'); a.className = 'yb-assets-link'; a.href = 'assets.html'; a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a); }
+      if(!a){ a = document.createElement('a'); a.className = 'yb-assets-link'; a.href = 'assets.html'; a.target = '_blank'; p.appendChild(a); }
       a.innerHTML = '보유 BOOTH 에셋 전체 보기' + (total ? ' <span class="n">' + total + '개</span>' : '') + ' →';
     });
+    /* 메인 명찰 카드 아래에도 같은 버튼 */
+    const left = document.querySelector('#hero .yb-left');
+    if(left){
+      /* 명찰 카드 바로 아래(카드 밖)에 버튼을 두려고 카드와 버튼을 한 묶음으로 감쌈 */
+      let col = left.parentElement.classList.contains('yb-leftcol') ? left.parentElement : null;
+      if(!col){ col = document.createElement('div'); col.className = 'yb-leftcol'; left.parentNode.insertBefore(col, left); col.appendChild(left); }
+      let t = col.querySelector('.yb-assets-top');
+      if(!t){ t = document.createElement('a'); t.className = 'yb-assets-top'; t.href = 'assets.html'; t.target = '_blank'; col.appendChild(t); }
+      t.innerHTML = '보유 BOOTH 에셋 보기' + (total ? ' <span class="n">' + total + '</span>' : '') + ' →';
+    }
   }
-  const start = () => { scan(); const g = document.getElementById('review-groups'); if(g) new MutationObserver(() => setTimeout(scan, 80)).observe(g, { childList: true, subtree: true }); };
+  const start = () => { scan(); setTimeout(scan, 300); setTimeout(scan, 1500); const g = document.getElementById('review-groups'); if(g) new MutationObserver(() => setTimeout(scan, 80)).observe(g, { childList: true, subtree: true }); };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>

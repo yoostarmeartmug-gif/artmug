@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YOUSTARME · 보유 BOOTH 에셋</title>
+<meta name="description" content="YOUSTARME 작가가 보유한 BOOTH 아이템 목록이에요. 헤어·의상·텍스처 등 종류와 대응 아바타로 찾아볼 수 있어요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YOUSTARME · 보유 BOOTH 에셋">
+<meta property="og:description" content="작가가 보유한 BOOTH 아이템 목록 · 종류와 대응 아바타로 찾아보기">
+<meta property="og:url" content="https://yoostarmeartmug-gif.github.io/artmug/assets.html">
+<meta property="og:image" content="https://yoostarmeartmug-gif.github.io/artmug/assets_og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yoostarmeartmug-gif.github.io/artmug/assets_og.jpg">
+<meta name="theme-color" content="#C7DDF7">
+
 <style>
 @font-face{font-family:'Aggravo';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroL.woff') format('woff');font-weight:300;font-display:swap;}
 @font-face{font-family:'Aggravo';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroM.woff') format('woff');font-weight:500;font-display:swap;}
@@ -15,7 +27,7 @@ body{margin:0;font-family:'Aggravo','Gowun Dodum',-apple-system,sans-serif;font-
 .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px;}
 .top{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.95);border-radius:22px;padding:22px 26px;box-shadow:0 18px 40px -28px rgba(90,80,140,.4);}
 .top .ttl{font-weight:700;font-size:22px;margin:0 0 4px;}
-.top .ttl small{display:block;font-size:11px;letter-spacing:.2em;color:#7A889A;font-weight:500;margin-top:4px;}
+.top .ttl small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.18em;color:#8A97A8;font-weight:700;margin-top:6px;}
 .top p{margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--sub);}
 .back{margin-left:auto;flex:none;padding:10px 16px;border-radius:12px;background:var(--fill);color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;}
 .panel{margin-top:14px;background:rgba(255,255,255,.95);border-radius:22px;padding:20px 22px;box-shadow:0 18px 40px -28px rgba(90,80,140,.4);}
@@ -43,6 +55,9 @@ input[type=search]{flex:1;min-width:200px;}
 .own{align-self:flex-start;padding:3px 8px;border-radius:6px;background:#EEF6FB;color:#4F7FA3;font-size:11px;font-weight:500;}
 .avs{display:flex;flex-wrap:wrap;gap:4px;}
 .av{padding:2px 7px;border-radius:6px;background:var(--fill);font-size:10.5px;color:#6E6A80;}
+.warn{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#FFF8EC;border:1px solid #F4E3C4;font-size:13px;line-height:1.6;color:#6B5A3A;}
+.warn b{font-weight:700;}
+.warn i{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;background:#F2C98A;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
 .empty{padding:40px 0;text-align:center;color:var(--sub);}
 .more{height:1px;}
 @media (max-width:640px){
@@ -57,13 +72,14 @@ input[type=search]{flex:1;min-width:200px;}
 <div class="wrap">
   <header class="top">
     <div>
-      <h1 class="ttl">YOUSTARME 보유 BOOTH 에셋<small>BOOTH ITEMS I OWN</small></h1>
+      <h1 class="ttl">YOUSTARME 보유 BOOTH 에셋<small id="sub">BOOTH ASSET LIBRARY</small></h1>
       <p>작가가 가지고 있는 BOOTH 아이템이에요. 누르면 BOOTH 상품 페이지로 이동해요.<br>여기 없는 파츠는 BOOTH 선물하기(Gift)로 보내주셔야 해요.</p>
     </div>
-    <a class="back" href="./">← 페이지로 돌아가기</a>
+    <a class="back" id="back" href="https://artmug.kr/index.php?channel=view&amp;uid=49435">← 아트머그로 돌아가기</a>
   </header>
 
   <section class="panel">
+    <div class="warn"><i>!</i><div><b>참고해 주세요.</b> 이 목록은 BOOTH 구매·선물 내역을 자동으로 모아 만든 거라, 종류·대응 아바타·보유 버전 표시가 실제와 조금 다를 수 있어요. 필요한 파츠는 작업 전에 <b>꼭 한 번 더 확인</b>해 주세요!</div></div>
     <div class="count" id="count">불러오는 중…</div>
     <div class="cats" id="cats"></div>
     <div class="row">
@@ -91,6 +107,7 @@ input[type=search]{flex:1;min-width:200px;}
   fetch('assets.json?v=' + Date.now()).then(r => r.json()).then(data => {
     const F = data.fields;
     all = data.items.map(a => { const o = {}; F.forEach((f, i) => o[f] = a[i]); o.isNew = o.published && (now - Date.parse(o.published)) / 864e5 <= NEW_DAYS; return o; });
+    $('sub').textContent = 'BOOTH ASSET LIBRARY · ' + all.length.toLocaleString() + ' ITEMS' + (data.made ? ' · UPDATED ' + data.made.replace(/-/g, '.') : '');
     buildFilters();
     apply();
   }).catch(() => { $('count').textContent = '목록을 불러오지 못했어요.'; });
@@ -129,6 +146,13 @@ input[type=search]{flex:1;min-width:200px;}
     $('grid').insertAdjacentHTML('beforeend', view.slice(shown, shown + PAGE).map(card).join(''));
     shown += PAGE;
   }
+  /* 돌아가기: 이 창이 아트머그에서 새로 열린 창이면 닫아서 원래 아트머그 창으로, 아니면 아트머그 상품 페이지로 이동 */
+  $('back').addEventListener('click', e => {
+    e.preventDefault();
+    const url = $('back').href;
+    try{ window.close(); }catch(_){}
+    setTimeout(() => { location.href = url; }, 250);
+  });
   new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)) more(); }, { rootMargin: '600px' }).observe($('more'));
 })();
 </script>
