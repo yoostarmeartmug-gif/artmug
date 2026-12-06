@@ -2409,7 +2409,8 @@ function copyRigForm(btn){
     if(flow) layoutFlow(wrap); else layoutScroll(wrap);
   }
   function enhance(row){
-    if(row.dataset.ybSlider) return;
+    /* 시트·폴더에서 늦게 불러와 칸이 바뀌는 중이면(아직 화면에 안 붙은 줄) 건너뛰고 다음 검사 때 다시 함 */
+    if(row.dataset.ybSlider || !row.isConnected || !row.parentNode || row.closest('.yb-slider')) return;
     row.dataset.ybSlider = '1';
     const wrap = document.createElement('div'); wrap.className = 'yb-slider';
     const stage = document.createElement('div'); stage.className = 'yb-stage';
@@ -2471,9 +2472,12 @@ function copyRigForm(btn){
     update(wrap);
   }
   function scan(){
-    document.querySelectorAll('.portfolio-row').forEach(enhance);
-    document.querySelectorAll('.yb-slider').forEach(update);
+    /* 한 줄에서 문제가 생겨도 나머지 줄은 계속 슬라이더로 만들도록 하나씩 따로 처리 */
+    document.querySelectorAll('.portfolio-row').forEach(r => { try{ enhance(r); }catch(e){ delete r.dataset.ybSlider; } });
+    document.querySelectorAll('.yb-slider').forEach(w => { try{ update(w); }catch(e){} });
   }
+  /* 시트·폴더 사진이 늦게 오는 경우를 대비해 처음 몇 초 동안 여러 번 다시 확인 */
+  [400, 1000, 2000, 3500, 6000, 10000].forEach(t => setTimeout(() => { try{ scan(); }catch(e){} }, t));
 
   function start(){
     layoutHero();
