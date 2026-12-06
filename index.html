@@ -988,6 +988,35 @@ body,.amcm-nav{font-family:'Aggravo','Gowun Dodum',-apple-system,sans-serif;font
 .yb-split .yb-left > .yb-profile{order:1 !important;}
 .yb-split .yb-left > .hero-badge{order:2 !important;}
 .yb-split .yb-left > h1{order:3 !important;}
+
+/* ===================================================================
+   [최종 8] 태그 기울기 · 따옴표 빼기 / 이름 크기 줄이기 / 포트폴리오 2 드래그 슬라이더
+   =================================================================== */
+.hero-tags .hero-tag:nth-child(n){transform:none !important;}
+.hero-tags .hero-tag:hover{transform:translateY(-1px) !important;}
+.yb-intro::before{display:none !important;}
+.yb-intro{padding:26px 28px 20px;}
+.yb-split .yb-left h1,.hero h1{font-size:30px !important;line-height:1.25;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere;max-width:100%;}
+@media (max-width:760px){.yb-split .yb-left h1,.hero h1{font-size:26px !important;}}
+
+/* 포트폴리오 2: 옆 카드가 살짝 보이는 드래그 슬라이더 + 진행 막대 */
+@media (min-width:761px){
+  #portfolio2 .yb-slider:not(.yb-flow) .portfolio-row{grid-auto-columns:calc(36% - 10px) !important;gap:16px !important;}
+}
+#portfolio2 .yb-slider .portfolio-row{scroll-snap-type:x proximity;cursor:grab;padding:4px 2px 10px !important;}
+#portfolio2 .yb-slider .portfolio-row.dragging{cursor:grabbing;}
+#portfolio2 .portfolio-row > .portfolio-item{scroll-snap-align:start !important;border-radius:22px;}
+#portfolio2 .portfolio-item-media{border-radius:22px 22px 0 0;}
+#portfolio2 .portfolio-item img,#portfolio2 .portfolio-item video{-webkit-user-drag:none;user-select:none;}
+#portfolio2 .yb-slider .yb-dots,#portfolio2 .yb-slider .yb-count{display:none;}
+#portfolio2 .yb-slider.single .yb-bar{display:flex;}
+#portfolio2 .yb-slider.nofit .yb-bar{display:none;}
+.yb-progress{position:relative;width:min(320px,70%);height:4px;border-radius:999px;background:#ECEAF2;overflow:hidden;}
+.yb-progress i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:linear-gradient(90deg,#BFE8DC,#C7DDF7,#D9CDF3);transition:left .15s ease,width .2s ease;}
+#portfolio2 .yb-slider .yb-arrow{width:40px;height:40px;}
+@media (max-width:760px){
+  #portfolio2 .yb-slider .portfolio-row{grid-auto-columns:calc(46% - 5px) !important;}
+}
 </style>
 </head>
 <body>
@@ -2471,6 +2500,40 @@ function copyRigForm(btn){
     hero.classList.add('yb-split');
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', split); else setTimeout(split, 0);
+})();
+</script>
+
+
+<script>
+/* [최종 8] 포트폴리오 2 진행 막대: 지금 어디쯤 보고 있는지 표시 (드래그·화살표 모두) */
+(function(){
+  function hook(wrap){
+    if(wrap.dataset.ybProg) return;
+    const row = wrap.querySelector('.portfolio-row'), bar = wrap.querySelector('.yb-bar');
+    if(!row || !bar) return;
+    wrap.dataset.ybProg = '1';
+    const track = document.createElement('div'); track.className = 'yb-progress'; track.innerHTML = '<i></i>';
+    bar.insertBefore(track, bar.firstChild);
+    const thumb = track.firstChild;
+    const draw = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      wrap.classList.toggle('nofit', max <= 2);
+      const w = row.scrollWidth ? Math.max(14, row.clientWidth / row.scrollWidth * 100) : 100;
+      thumb.style.width = w + '%';
+      thumb.style.left = (max > 0 ? (row.scrollLeft / max) * (100 - w) : 0) + '%';
+    };
+    row.addEventListener('scroll', draw, { passive: true });
+    window.addEventListener('resize', draw);
+    draw(); setTimeout(draw, 400);
+  }
+  function scan(){ document.querySelectorAll('#portfolio2 .yb-slider').forEach(hook); }
+  const start = () => {
+    scan();
+    const root = document.getElementById('portfolio2');
+    if(root) new MutationObserver(() => setTimeout(scan, 120)).observe(root, { childList: true, subtree: true });
+    document.addEventListener('click', e => { if(e.target.closest('#portfolio2 .tab-btn')) setTimeout(() => { document.querySelectorAll('#portfolio2 .yb-slider').forEach(w => { w.dataset.ybProg && w.querySelector('.portfolio-row').dispatchEvent(new Event('scroll')); }); }, 60); });
+  };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 50)); else setTimeout(start, 50);
 })();
 </script>
 
