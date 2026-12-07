@@ -1138,48 +1138,6 @@ html body .yb-bottom > a.yb-assets-top .n{padding:2px 8px;border-radius:999px;ba
   html body .hero .yb-leftcol > p#hero-desc{max-width:420px !important;margin:40px auto 0 !important;}
   html body .yb-bottom > a.yb-assets-top{min-width:0;}
 }
-/* ===== [최종 17] 다른 칸들도 폴더 탭 · 레트로 창 느낌 ===== */
-/* 1) 탭 버튼(서비스안내·포트폴리오·계산기) = 젤리 */
-html body .section:not(#process) .portfolio-tabs{display:flex !important;justify-content:center !important;flex-wrap:wrap;gap:8px !important;}
-html body .section:not(#process) .portfolio-tabs .tab-btn{position:relative;border:1.5px solid transparent !important;border-radius:999px !important;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)) padding-box,linear-gradient(135deg,#BFE3F5,#D7CCF6,#F6CFE2,#C6EBDD) border-box !important;color:#4A5A78 !important;padding:8px 18px !important;font-size:12.5px !important;box-shadow:0 8px 18px -14px rgba(120,110,200,.6),inset 0 1px 0 #fff !important;transition:transform .2s,box-shadow .2s;}
-html body .section:not(#process) .portfolio-tabs .tab-btn::after{content:'';position:absolute;top:4px;left:12px;width:22px;height:5px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none;}
-html body .section:not(#process) .portfolio-tabs .tab-btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px -14px rgba(120,110,200,.7),inset 0 1px 0 #fff !important;}
-html body .section:not(#process) .portfolio-tabs .tab-btn.active{background:linear-gradient(#34323E,#34323E) padding-box,linear-gradient(135deg,#BFE3F5,#D7CCF6,#F6CFE2,#C6EBDD) border-box !important;color:#fff !important;}
-html body .section:not(#process) .portfolio-tabs .tab-btn.active::after{background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,0));}
-
-/* 2) 레트로 창 공통 */
-html body .notice-card,html body .faq-qa,html body #form-preview,html body #calc-groups .portfolio-panel.active,html body .notice-alert{position:relative;background:#fff !important;border:1.5px solid #D4CCEB !important;border-radius:12px !important;box-shadow:4px 4px 0 #E6E0F5 !important;overflow:hidden;transition:transform .2s,box-shadow .2s;}
-html body .notice-card:hover,html body .faq-qa:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #DCD3F3 !important;}
-
-/* 공지 카드: 제목줄 = 창 제목표시줄 */
-html body .notice-card > summary.notice-card-head{position:relative;background:#EFEBFA !important;border-bottom:1.5px solid #D4CCEB;padding:9px 14px 9px 62px !important;text-align:left !important;}
-html body .notice-card > summary.notice-card-head::before{content:'' !important;position:absolute !important;left:14px;top:50%;width:40px;height:10px;margin-top:-5px;background:radial-gradient(circle at 5px 5px,#F6B8C8 4px,transparent 4.5px),radial-gradient(circle at 19px 5px,#F7DDA0 4px,transparent 4.5px),radial-gradient(circle at 33px 5px,#A9DCC8 4px,transparent 4.5px) !important;border:none !important;display:block !important;}
-html body .notice-card:not([open]) > summary.notice-card-head{border-bottom:none;}
-
-/* FAQ: 폴더 카드 (Q 이름표) */
-html body .faq-qa{border-color:#DCE5F2 !important;background:#F4F8FD !important;border-radius:6px 16px 16px 16px !important;box-shadow:0 10px 22px -18px rgba(90,110,170,.5) !important;overflow:visible !important;margin-top:22px !important;}
-html body .faq-qa::before{content:'Q&A' !important;position:absolute !important;top:-21px;left:-1.5px;height:20px;padding:0 12px;line-height:20px;background:#F4F8FD;border:1.5px solid #DCE5F2;border-bottom:none;border-radius:8px 8px 0 0;font-family:'Aggravo',sans-serif;font-size:9.5px;letter-spacing:.16em;color:#5C7DB0;display:block !important;}
-html body .faq-qa:hover{transform:translateY(-2px);box-shadow:0 14px 26px -18px rgba(90,110,170,.6) !important;}
-html body .faq-qa:hover::before{background:#5C7DB0;color:#fff;border-color:#5C7DB0;}
-
-/* 공지 경고문: 경고창 */
-html body .notice-alert{padding:34px 16px 12px !important;border-color:#F2C6D6 !important;box-shadow:4px 4px 0 #FBE3EC !important;}
-html body .notice-alert::before{content:'! notice' !important;position:absolute;top:0;left:0;right:0;height:22px;line-height:22px;background:#FDEFF4;border-bottom:1.5px solid #F2C6D6;font-family:'Aggravo',sans-serif;font-size:10px;letter-spacing:.14em;color:#C9718F;text-align:center;display:block !important;}
-
-/* 신청양식 미리보기 = order_form.txt 창 */
-html body #form-preview{padding:38px 18px 16px !important;}
-html body #form-preview::before{content:'order_form.txt' !important;position:absolute;top:0;left:0;right:0;height:24px;line-height:24px;border-bottom:1.5px solid #D4CCEB;background:radial-gradient(circle at 14px 12px,#F6B8C8 4px,transparent 4.5px),radial-gradient(circle at 28px 12px,#F7DDA0 4px,transparent 4.5px),radial-gradient(circle at 42px 12px,#A9DCC8 4px,transparent 4.5px),#EFEBFA;font-family:'Aggravo',sans-serif;font-size:10px;letter-spacing:.14em;color:#7C8DA8;text-align:center;display:block !important;}
-/* 신청 안내 박스 = 폴더 */
-html body #form-note-box{position:relative;overflow:visible !important;background:#F4F8FD !important;border:1.5px solid #DCE5F2 !important;border-radius:6px 18px 18px 18px !important;margin-top:24px !important;}
-html body #form-note-box::before{content:'GUIDE' !important;position:absolute;top:-24px;left:-1.5px;height:23px;padding:0 14px;line-height:23px;background:#F4F8FD;border:1.5px solid #DCE5F2;border-bottom:none;border-radius:10px 10px 0 0;font-family:'Aggravo',sans-serif;font-size:10px;letter-spacing:.18em;color:#5C7DB0;display:block !important;}
-
-/* 계산기 목록 = estimate 창 */
-html body #calc-groups .portfolio-panel.active{padding-top:26px !important;}
-html body #calc-groups .portfolio-panel.active::before{content:'estimate.calc' !important;position:absolute;top:0;left:0;right:0;height:24px;line-height:24px;border-bottom:1.5px solid #D4CCEB;background:radial-gradient(circle at 14px 12px,#F6B8C8 4px,transparent 4.5px),radial-gradient(circle at 28px 12px,#F7DDA0 4px,transparent 4.5px),radial-gradient(circle at 42px 12px,#A9DCC8 4px,transparent 4.5px),#EFEBFA;font-family:'Aggravo',sans-serif;font-size:10px;letter-spacing:.14em;color:#7C8DA8;text-align:center;display:block !important;}
-html body #calc-groups .portfolio-panel.active{padding:34px 10px 10px !important;}
-html body .calc-total-row{position:relative;overflow:visible !important;background:#F4F8FD !important;border:1.5px solid #DCE5F2 !important;border-radius:6px 16px 16px 16px !important;margin-top:30px !important;}
-html body .calc-total-row::before{content:'TOTAL' !important;position:absolute;top:-23px;left:-1.5px;height:22px;padding:0 14px;line-height:22px;background:#F4F8FD;border:1.5px solid #DCE5F2;border-bottom:none;border-radius:10px 10px 0 0;font-family:'Aggravo',sans-serif;font-size:10px;letter-spacing:.18em;color:#5C7DB0;display:block !important;}
-
 </style>
 </head>
 <body>
