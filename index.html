@@ -1138,6 +1138,36 @@ html body .yb-bottom > a.yb-assets-top .n{padding:2px 8px;border-radius:999px;ba
   html body .hero .yb-leftcol > p#hero-desc{max-width:420px !important;margin:40px auto 0 !important;}
   html body .yb-bottom > a.yb-assets-top{min-width:0;}
 }
+
+/* ===== [최종 18] 손님 후기 칸 (아트머그 최신 후기를 자동으로 받아 말풍선 카드로) ===== */
+html body #reviews.yb-rv-off{display:none !important;}
+html body #reviews{max-width:860px;margin-left:auto;margin-right:auto;padding:24px 26px 22px !important;text-align:center;}
+.yb-rv-sum{display:flex;justify-content:center;align-items:center;gap:12px;margin:10px 0 4px;}
+.yb-rv-big{font-family:'Aggravo',sans-serif;font-size:34px;font-weight:700;color:#6A5BB5;line-height:1;}
+.yb-rv-st{color:#F5C451;font-size:15px;letter-spacing:2px;text-align:left;}
+.yb-rv-cnt{font-size:12px;color:#9A94B5;text-align:left;}
+.yb-rv-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px 0 16px;}
+.yb-rv-chips span{padding:5px 12px;border-radius:999px;background:#F4F8FD;border:1.5px solid #DCE5F2;color:#5C7DB0;font-size:12px;font-weight:700;}
+.yb-rv-chips span:nth-child(2n){background:#F8F6FD;border-color:#E3DDF3;color:#7C6FC0;}
+.yb-rv-wrap{position:relative;}
+.yb-rv-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:none;}
+.yb-rv-track::-webkit-scrollbar{display:none;}
+.yb-rv-card{flex:0 0 250px;scroll-snap-align:start;text-align:left;background:#FBFAFF;border:1.5px solid #E6E1F5;border-radius:20px;padding:14px 16px 12px;box-shadow:0 10px 20px -18px rgba(106,91,181,.6);display:flex;flex-direction:column;cursor:pointer;transition:transform .2s;}
+.yb-rv-card:nth-child(3n+2){background:#F5F9FE;border-color:#DCE5F2;}
+.yb-rv-card:nth-child(3n){background:#FFF7FA;border-color:#F6E1EA;}
+.yb-rv-card:hover{transform:translateY(-3px);}
+.yb-rv-q{font-family:Georgia,serif;font-size:30px;line-height:16px;height:14px;color:#CFC4F2;font-weight:700;}
+.yb-rv-t{font-size:12.5px;line-height:1.7;color:#4A4658;margin:8px 0 10px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all;}
+.yb-rv-card.open .yb-rv-t{-webkit-line-clamp:unset;display:block;}
+.yb-rv-hl{background:linear-gradient(transparent 58%,#FCE3EC 58%);font-weight:700;color:#34323E;}
+.yb-rv-f{display:flex;align-items:center;gap:6px;margin-top:auto;font-size:11px;color:#9A94B5;}
+.yb-rv-f b{padding:1px 9px;border-radius:999px;background:#fff;border:1px solid #E6E1F5;color:#6A5BB5;font-weight:700;}
+.yb-rv-f i{margin-left:auto;font-style:normal;color:#F5C451;letter-spacing:1px;}
+.yb-rv-arw{position:absolute;top:50%;margin-top:-22px;width:32px;height:32px;border-radius:50%;border:1.5px solid #E6E1F5;background:#fff;color:#8C7AD6;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 6px 14px -8px rgba(106,91,181,.6);z-index:2;}
+.yb-rv-arw.prev{left:-12px;}.yb-rv-arw.next{right:-12px;}
+.yb-rv-all{margin-top:10px;padding:9px 20px;border:none;border-radius:999px;background:#34323E;color:#fff;font-family:'Aggravo',sans-serif;font-size:12.5px;cursor:pointer;}
+.yb-rv-all:hover{transform:translateY(-2px);}
+@media (max-width:760px){#reviews{padding:20px 14px !important;}.yb-rv-card{flex-basis:78%;}.yb-rv-arw{display:none;}}
 </style>
 </head>
 <body>
@@ -1239,6 +1269,14 @@ html body .yb-bottom > a.yb-assets-top .n{padding:2px 8px;border-radius:999px;ba
 </section>
 
 <!-- ============ 공지사항 ============ -->
+<section class="section yb-rv-off" id="reviews">
+  <div class="section-head"><div class="section-icon"></div><div class="section-title" id="title-reviews">손님 후기</div></div>
+  <div class="yb-rv-sum"><span class="yb-rv-big" id="yb-rv-avg">5.0</span><div><div class="yb-rv-st" id="yb-rv-stars">★★★★★</div><div class="yb-rv-cnt" id="yb-rv-cnt">아트머그 후기</div></div></div>
+  <div class="yb-rv-chips" id="yb-rv-chips"></div>
+  <div class="yb-rv-wrap"><button type="button" class="yb-rv-arw prev" aria-label="이전 후기">‹</button><div class="yb-rv-track" id="yb-rv-track"></div><button type="button" class="yb-rv-arw next" aria-label="다음 후기">›</button></div>
+  <button type="button" class="yb-rv-all" id="yb-rv-all">아트머그 후기 전체 보기 ↓</button>
+</section>
+
 <section class="section" id="notice">
   <div class="section-head"><div class="section-icon"></div><div class="section-title" id="title-notice">공지사항</div></div>
   <div class="notice-alert"><span class="notice-alert-mark">※</span> <span id="notice-alert-text">공지사항 미숙지로 인해 발생하는 불이익은 작가가 절대 책임지지 않습니다!</span></div>
@@ -1430,6 +1468,9 @@ html body .yb-bottom > a.yb-assets-top .n{padding:2px 8px;border-radius:999px;ba
   function getContentHeight(){
     let maxBottom = 0;
     Array.prototype.forEach.call(document.body.children, (child) => {
+      /* [최종 18] 화면에 고정된 배경 무늬(#yb-deco)·팝업은 높이 계산에서 빼기 → 맨 아래 빈 공간 없앰 */
+      const pos = getComputedStyle(child).position;
+      if(pos === 'fixed' || pos === 'absolute' || child.id === 'yb-deco') return;
       const rect = child.getBoundingClientRect();
       if(rect.bottom > maxBottom) maxBottom = rect.bottom;
     });
@@ -2761,6 +2802,45 @@ var t=document.getElementById('hero-title');if(t)new MutationObserver(function()
   [0, 300, 800, 1800, 3500, 6000].forEach(t => setTimeout(() => { try{ place(); }catch(e){} }, t));
   const h = document.getElementById('hero');
   if(h) new MutationObserver(() => { try{ place(); }catch(e){} }).observe(h, { childList: true, subtree: false });
+})();
+</script>
+
+<script>
+/* [최종 18] 손님 후기: 아트머그(부모 페이지)가 보내 준 최신 후기를 말풍선 카드로 보여 줌 */
+(function(){
+  const sec = document.getElementById('reviews'); if(!sec) return;
+  let chips = '칼답 소통, 하나하나 친절한 설명, 빠른 작업, 원격 세팅, 다시 찾는 단골';
+  const ICON = ['💬','📖','⚡','🖥','🔁','💜','✨'];
+  function esc(t){ return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function drawChips(){ document.getElementById('yb-rv-chips').innerHTML = chips.split(/[,\n]/).map(s => s.trim()).filter(Boolean).map((c,i) => '<span>' + ICON[i % ICON.length] + ' ' + esc(c) + '</span>').join(''); }
+  const KEY = /[^.!?~\n]{0,16}(칼답|답장이|빠르|빨라|친절|자세|세세|원격|만족|최고|예쁘|이쁘|추천)[^.!?~\n]{0,14}/;
+  function hl(t){ const m = t.match(KEY); const e = esc(t); if(!m) return e; const h = esc(m[0].trim()); return e.replace(h, '<span class="yb-rv-hl">' + h + '</span>'); }
+  let got = false;
+  function render(d){
+    if(!d || !d.reviews || !d.reviews.length) return;
+    got = true; sec.classList.remove('yb-rv-off');
+    document.getElementById('yb-rv-avg').textContent = (d.avg || 5).toFixed(1);
+    document.getElementById('yb-rv-cnt').textContent = '아트머그 후기 ' + (d.total || d.reviews.length) + '개';
+    document.getElementById('yb-rv-track').innerHTML = d.reviews.map(r => '<div class="yb-rv-card"><span class="yb-rv-q">\u201C</span><div class="yb-rv-t">' + hl(r.text) + '</div><div class="yb-rv-f"><b>' + esc(r.name) + '</b><span>' + esc(r.date) + '</span><i>' + '\u2605'.repeat(Math.max(1, Math.min(5, Math.round(r.stars || 5)))) + '</i></div></div>').join('');
+    if(window.amcmSendHeight) setTimeout(window.amcmSendHeight, 50);
+  }
+  window.addEventListener('message', e => { const d = e.data; if(d && d.type === 'artmugReviews') render(d); });
+  function ask(){ if(!got && window.parent !== window) window.parent.postMessage({ type: 'needReviews' }, '*'); }
+  [300, 1200, 3000, 6000].forEach(t => setTimeout(ask, t));
+  sec.addEventListener('click', e => {
+    const c = e.target.closest('.yb-rv-card'); if(c){ c.classList.toggle('open'); if(window.amcmSendHeight) setTimeout(window.amcmSendHeight, 50); return; }
+    const a = e.target.closest('.yb-rv-arw'); if(a){ const tr = document.getElementById('yb-rv-track'); tr.scrollBy({ left: (a.classList.contains('next') ? 1 : -1) * 262, behavior: 'smooth' }); return; }
+    if(e.target.closest('#yb-rv-all')) window.parent.postMessage({ type: 'scrollToReviews' }, '*');
+  });
+  try{
+    fetchSheetRows('기본정보').then(rows => {
+      try{ rows = mergeContinuationRows(rows, '항목', '내용'); }catch(e){}
+      rows.forEach(r => { const k = (r['항목'] || '').trim(), v = (r['내용'] || '').trim(); if(!v) return;
+        if(k === '후기장점') chips = v; if(k === '제목후기') document.getElementById('title-reviews').textContent = v; });
+      drawChips();
+    }).catch(drawChips);
+  }catch(e){ drawChips(); }
+  drawChips();
 })();
 </script>
 </body>
