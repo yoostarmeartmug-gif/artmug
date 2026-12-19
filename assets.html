@@ -103,18 +103,25 @@ input[type=search]{flex:1;min-width:200px;}
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const now = Date.now();
+  const sum = list => list.reduce((t, a) => t + (a.n || 1), 0);
 
-  fetch('assets.json?v=' + Date.now()).then(r => r.json()).then(data => {
+  /* assets_add.json: 새로 추가된 에셋 + 버전(바리에이션) 개수. 같은 아이템의 다른 버전도 1개씩 세요. */
+  const getAdd = fetch('assets_add.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([fetch('assets.json?v=' + Date.now()).then(r => r.json()), getAdd]).then(([data, add]) => {
     const F = data.fields;
-    all = data.items.map(a => { const o = {}; F.forEach((f, i) => o[f] = a[i]); o.isNew = o.published && (now - Date.parse(o.published)) / 864e5 <= NEW_DAYS; return o; });
-    $('sub').textContent = 'BOOTH ASSET LIBRARY · ' + all.length.toLocaleString() + ' ITEMS' + (data.made ? ' · UPDATED ' + data.made.replace(/-/g, '.') : '');
+    const seen = new Set(data.items.map(a => a[0]));
+    const rows = data.items.concat(add && add.items ? add.items.filter(a => !seen.has(a[0])) : []);
+    const NV = (add && add.n) || {};
+    all = rows.map(a => { const o = {}; F.forEach((f, i) => o[f] = a[i]); o.n = NV[o.id] || 1; o.isNew = o.published && (now - Date.parse(o.published)) / 864e5 <= NEW_DAYS; return o; });
+    const made = (add && add.made) || data.made;
+    $('sub').textContent = 'BOOTH ASSET LIBRARY · ' + sum(all).toLocaleString() + ' ITEMS' + (made ? ' · UPDATED ' + made.replace(/-/g, '.') : '');
     buildFilters();
     apply();
   }).catch(() => { $('count').textContent = '목록을 불러오지 못했어요.'; });
 
   function buildFilters(){
-    const cnt = {}; all.forEach(a => cnt[a.cat] = (cnt[a.cat] || 0) + 1);
-    const cats = [['', '전체', all.length]].concat(CAT_ORDER.filter(c => cnt[c]).map(c => [c, c, cnt[c]]));
+    const cnt = {}; all.forEach(a => cnt[a.cat] = (cnt[a.cat] || 0) + a.n);
+    const cats = [['', '전체', sum(all)]].concat(CAT_ORDER.filter(c => cnt[c]).map(c => [c, c, cnt[c]]));
     $('cats').innerHTML = cats.map(([v, l, n]) => `<button type="button" class="cat${v === cat ? ' on' : ''}" data-v="${esc(v)}">${esc(l)}<span class="n">${n}</span></button>`).join('');
     $('cats').onclick = e => { const b = e.target.closest('.cat'); if(!b) return; cat = b.dataset.v; [...$('cats').children].forEach(x => x.classList.toggle('on', x === b)); apply(); };
     const avc = {}; all.forEach(a => (a.avatars || []).forEach(v => avc[v] = (avc[v] || 0) + 1));
@@ -127,7 +134,7 @@ input[type=search]{flex:1;min-width:200px;}
     const av = $('av').value, q = $('q').value.trim().toLowerCase(), sort = $('sort').value;
     view = all.filter(a => (!cat || a.cat === cat) && (!av || (a.avatars || []).includes(av)) && (!q || (a.title + ' ' + a.shop).toLowerCase().includes(q)));
     if(sort === 'name') view.sort((x, y) => x.title.localeCompare(y.title)); else view.sort((x, y) => (y.published || '').localeCompare(x.published || ''));
-    $('count').innerHTML = `<b>${view.length.toLocaleString()}</b>개`;
+    $('count').innerHTML = `<b>${sum(view).toLocaleString()}</b>개` + (sum(view) !== view.length ? ` <span style="opacity:.7">(아이템 ${view.length.toLocaleString()}종 · 버전 포함)</span>` : '');
     $('grid').innerHTML = ''; shown = 0; $('empty').hidden = view.length > 0;
     more();
   }
@@ -136,7 +143,7 @@ input[type=search]{flex:1;min-width:200px;}
     const avs = a.avatars || [];
     const own = (a.owned || []).length ? (a.owned[0] === '전체' ? '보유: 전체 포함' : '보유: ' + a.owned.slice(0, 2).join(', ') + ' 버전') : '';
     return `<a class="card" href="https://booth.pm/ko/items/${a.id}" target="_blank" rel="noopener">
-      <div class="thumb">${a.thumb ? `<img loading="lazy" src="https://booth.pximg.net/c/300x300_a2_g5/${esc(a.thumb)}" alt="">` : ''}<span class="badge">${esc(a.cat)}</span>${a.isNew ? '<span class="new">NEW</span>' : ''}</div>
+      <div class="thumb">${a.thumb ? `<img loading="lazy" src="https://booth.pximg.net/c/300x300_a2_g5/${esc(a.thumb)}" alt="">` : ''}<span class="badge">${esc(a.cat)}</span>${a.isNew ? '<span class="new">NEW</span>' : ''}${a.n > 1 ? `<span class="new" style="top:auto;bottom:8px;background:#7C6FC0">${a.n}버전</span>` : ''}</div>
       <div class="body"><div class="name">${esc(a.title)}</div><div class="shop">${esc(a.shop)}</div>${own ? `<span class="own">${esc(own)}</span>` : ''}
       ${avs.length ? `<div class="avs">${avs.slice(0, 6).map(v => `<span class="av">${esc(v)}</span>`).join('')}${avs.length > 6 ? `<span class="av">+${avs.length - 6}</span>` : ''}</div>` : ''}</div></a>`;
   }

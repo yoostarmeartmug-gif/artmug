@@ -2766,7 +2766,7 @@ var t=document.getElementById('hero-title');if(t)new MutationObserver(function()
 /* [최종 11] "보유" 가 들어간 탭(보유아바타) 아래에 보유 BOOTH 에셋 페이지로 가는 버튼 */
 (function(){
   let total = '';
-  fetch('assets.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(d => { if(d && d.items){ total = d.items.length.toLocaleString(); scan(); } }).catch(() => {});
+  Promise.all([fetch('assets.json?v=' + Date.now()).then(r => r.ok ? r.json() : null), fetch('assets_add.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, ad]) => { if(d && d.items){ const ids = new Set(d.items.map(a => a[0])); if(ad && ad.items) ad.items.forEach(a => ids.add(a[0])); let n = 0; ids.forEach(id => n += (ad && ad.n && ad.n[id]) || 1); total = n.toLocaleString(); scan(); } }).catch(() => {});
   function scan(){
     document.querySelectorAll('#review-groups .portfolio-panel').forEach(p => {
       if(!/보유/.test(p.dataset.tab || '')) return;
